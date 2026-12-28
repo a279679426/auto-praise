@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFC Link 隐私政策</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.7 system-ui, "Microsoft YaHei", sans-serif; }
+    body { margin: 0; background: Canvas; color: CanvasText; }
+    main { max-inline-size: 46rem; margin-inline: auto; padding: clamp(1.25rem, 5vw, 3rem); }
+    h1, h2, h3 { line-height: 1.35; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 6vw, 2.5rem); }
+    h2 { margin: 1.85rem 0 .6rem; font-size: 1.28rem; }
+    h3 { margin-block-end: .25rem; font-size: 1.05rem; }
+    p, ul { margin: .4rem 0 1rem; }
+    ul { padding-inline-start: 1.35rem; }
+    li { margin-block: .45rem; }
+    a { color: LinkText; text-underline-offset: .18em; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NFC Link 隐私政策</h1>
+    <p>更新日期为 <time datetime="2026-11-20">2026 年 11 月 20 日</time>。本政策自公开发布之日起生效。</p>
+    <p>本政策适用于 NFC Link Android 版（包名 <wbr>com.autopraise.nfcwriter）。开发者为<strong>黄学栋</strong>。隐私咨询请使用应用发布页列出的开发者联系方式。</p>
+
+    <h2>我们处理的信息及用途</h2>
+    <h3>终端配对和连接</h3>
+    <p>配对时，应用将设备厂商、型号、系统版本及版本标识、应用版本、NFC 支持情况发送到你配置的 HTTPS 服务。管理员确认后，后台保存配对会话、终端名称及授权门店，用于关联商家、门店和终端并校验写卡权限。配对完成后，应用会同步终端标识、NFC 开关、工作台状态、最近在线时间及任务状态，用于分配任务和核对操作结果。</p>
+    <h3>NFC 检测、写入和记录导出</h3>
+    <p>使用工作台操作 NFC 标签时，应用处理卡片 UID、标签技术类型、容量、可写状态、读回网址、目标网址、操作时间及结果。操作记录可保存在设备本地。已配对时，相关记录会同步至配置的服务，待上传结果可在网络恢复后补传。主动导出时，操作记录和排障所需的设备概要保存到你选择的位置。</p>
+    <h3>评价链接转换</h3>
+    <p>你主动粘贴的店铺链接用于生成对应平台的店铺评价页入口。应用在本机识别完整店铺链接。解析美团短链接时，应用通过 HTTPS 请求短链接服务 dpurl.cn，读取跳转地址中的公开店铺编号。</p>
+
+    <h2>权限和用户同意</h2>
+    <ul>
+      <li><strong>NFC</strong> 用于检测和写入贴近设备的标签。</li>
+      <li><strong>互联网及网络状态</strong>用于终端配对、同步任务与记录，以及在网络可用时补传待上传结果。</li>
+    </ul>
+    <p>应用在你主动同意后启用工作台。你可在工作台顶部的「隐私」撤回同意。撤回会停止工作台读写和数据同步，已有配对和本地记录会保留。你可以通过下方邮箱申请处理已有数据。</p>
+
+    <h2>保存期限和处理方式</h2>
+    <ul>
+      <li><strong>终端数据</strong>从服务器最后一次收到在线心跳起保存 90 天。完成配对后从未上线的，从配对完成时起算。未完成的配对会话从申请时起算。到期后，服务定期清理配对资料、设备资料和凭证。再次使用该终端需要重新配对。为便于查询已有卡片和写卡历史，服务保留关联所需的内部记录标识。</li>
+      <li><strong>卡片档案</strong>按卡片 UID 在后台持续保存，用于识别已登记卡片。重复读取同一张卡时更新已有档案，连接状态随贴卡会话变化。涉及个人信息的，按实际处理目的和适用要求处理删除请求。</li>
+      <li><strong>本地记录和导出文件</strong>用于历史查询和写卡结果核对。你可以通过设备的文件管理功能管理已导出的文件。</li>
+    </ul>
+
+    <h2>信息接收方与安全措施</h2>
+    <p>终端及卡片业务数据发送到应用中配置的 HTTPS 服务。商家后台按授权范围访问终端、门店和卡片记录。终端凭证在服务器端以哈希形式保存。</p>
+    <p>应用使用 Android 系统 NFC 能力处理标签，使用 AndroidX WorkManager 管理待上传任务、Room 保存本地记录，并通过 OkHttp 建立终端通知连接。</p>
+
+    <h2>你的权利与联系方式</h2>
+    <p>你可以通过应用发布页列出的开发者联系方式，请求查阅、复制、更正或删除相关个人信息，或者咨询和投诉。请说明具体请求及相关终端或记录。为核实请求权限，我们可能请你提供必要的补充信息，并按适用要求处理。</p>
+  </main>
+</body>
+</html>

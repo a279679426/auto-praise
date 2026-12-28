@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0-draft.1",
+  "taskStatuses": [
+    "QUEUED",
+    "ASSIGNED",
+    "RECEIVED",
+    "WAITING_TAG",
+    "PRECHECK",
+    "WRITING",
+    "VERIFYING",
+    "SUCCEEDED",
+    "FAILED",
+    "CANCELLED",
+    "EXPIRED",
+    "UNKNOWN_RESULT"
+  ],
+  "events": [
+    "received",
+    "waiting_tag",
+    "tag_detected",
+    "precheck_passed",
+    "writing",
+    "verifying",
+    "verified",
+    "failed",
+    "uncertain",
+    "tag_removed",
+    "write_aborted_before_start"
+  ],
+  "transitions": {
+    "QUEUED": {
+      "claim": "ASSIGNED",
+      "cancel": "CANCELLED",
+      "expire": "EXPIRED"
+    },
+    "ASSIGNED": {
+      "received": "RECEIVED",
+      "cancel": "CANCELLED",
+      "expire": "EXPIRED",
+      "uncertain": "UNKNOWN_RESULT"
+    },
+    "RECEIVED": {
+      "waiting_tag": "WAITING_TAG",
+      "cancel": "CANCELLED",
+      "expire": "EXPIRED",
+      "uncertain": "UNKNOWN_RESULT"
+    },
+    "WAITING_TAG": {
+      "tag_detected": "PRECHECK",
+      "cancel": "CANCELLED",
+      "expire": "EXPIRED",
+      "uncertain": "UNKNOWN_RESULT"
+    },
+    "PRECHECK": {
+      "precheck_passed": "PRECHECK",
+      "authorize": "PRECHECK",
+      "writing": "WRITING",
+      "failed": "FAILED",
+      "cancel": "CANCELLED",
+      "expire": "EXPIRED",
+      "lease_expired": "EXPIRED",
+      "uncertain": "UNKNOWN_RESULT"
+    },
+    "WRITING": {
+      "verifying": "VERIFYING",
+      "uncertain": "UNKNOWN_RESULT",
+      "cancel": "WRITING",
+      "lease_expired": "UNKNOWN_RESULT"
+    },
+    "VERIFYING": {
+      "verified": "SUCCEEDED",
+      "verified_mismatch": "FAILED",
+      "uncertain": "UNKNOWN_RESULT",
+      "cancel": "VERIFYING",
+      "lease_expired": "UNKNOWN_RESULT"
+    },
+    "UNKNOWN_RESULT": {
+      "reconcile_matched": "SUCCEEDED",
+      "reconcile_mismatched": "FAILED",
+      "quarantine": "UNKNOWN_RESULT"
+    },
+    "SUCCEEDED": {},
+    "FAILED": {
+      "retry": "QUEUED"
+    },
+    "CANCELLED": {
+      "retry": "QUEUED"
+    },
+    "EXPIRED": {
+      "retry": "QUEUED"
+    }
+  },
+  "guards": {
+    "authorize": "precheckPassed and current ownership; sets writeAuthorized",
+    "writing": "precheckPassed and writeAuthorized",
+    "verified": "live single URI readback equals target",
+    "cancelExpireAfterPermit": "request cancel only, expiration becomes UNKNOWN_RESULT",
+    "release": "result acknowledged and tag removed, or audited quarantine"
+  }
+}

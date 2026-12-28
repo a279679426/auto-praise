@@ -1,0 +1,1790 @@
+{
+  "createdAt": "2026-11-25T19:00:08.079086+08:00",
+  "fileCount": 355,
+  "source": "当前工作区快照，包含未提交修改",
+  "excluded": [
+    "真实.env与凭据",
+    "依赖/工具链",
+    "构建产物/日志/抓包及设备报告",
+    "Git历史",
+    "备份和旧交接包"
+  ],
+  "validation": "校验归档完整性与文件哈希；本次未执行构建或功能测试",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 964,
+      "sha256": "c18426b2efc5b1f820bb4cce88fa02899aae7fc787ca142cdf7cd8d78a74d35b"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 675,
+      "sha256": "a481c23f25782ae0dcceb50b6b71bf3e3e2c9097adb48937cb43eba1ec1869f7"
+    },
+    {
+      "path": "NFC与二维码便捷评价系统开发方案.md",
+      "bytes": 25968,
+      "sha256": "1cba3781a4e8660520f6bfb1b082b985a7bc32608e753565a34df8fbdd186afc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10669,
+      "sha256": "b5e947dd6244f3748d5d428b5d849b2fdaebee5834200fd089469a226ebe8b6b"
+    },
+    {
+      "path": "apps/admin/.editorconfig",
+      "bytes": 216,
+      "sha256": "140a3af47b162217409f8e635fc70d0b01caf0ee81612d8904412366e83a1063"
+    },
+    {
+      "path": "apps/admin/.gitattributes",
+      "bytes": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "path": "apps/admin/.gitignore",
+      "bytes": 396,
+      "sha256": "aaf850032ebd5ba963ab779a087807f817e1bcb5d49350d2087f12f591ca82ef"
+    },
+    {
+      "path": "apps/admin/README.md",
+      "bytes": 1792,
+      "sha256": "8cc2b26c0ff44dc1c0759d33add6088bb37d957dcf119c246a8385c6e1140cdc"
+    },
+    {
+      "path": "apps/admin/eslint.config.js",
+      "bytes": 435,
+      "sha256": "d1efb64ddc04096b268848beb72947e7881d190276e4d8680bd1be2451634db1"
+    },
+    {
+      "path": "apps/admin/index.html",
+      "bytes": 422,
+      "sha256": "61c279b2b55b98fe460ae7ed69ad450301d62f56db283392f43e96ec1c1b8773"
+    },
+    {
+      "path": "apps/admin/package-lock.json",
+      "bytes": 261094,
+      "sha256": "cbd3d1eb06b22cb441c93ed21679800f86622954176b9fa0796c045fc7ba79f6"
+    },
+    {
+      "path": "apps/admin/package.json",
+      "bytes": 1092,
+      "sha256": "f4542b1de7b1290add7d8942ae29ec1ebae126b89fc9e1f1da5a896bab0d1870"
+    },
+    {
+      "path": "apps/admin/public/nfc-link-privacy.html",
+      "bytes": 4845,
+      "sha256": "6019d85ecffa9cbdbe30ab7464ab8990ba3b804e5b5464ad4730f8f3e94b7d6b"
+    },
+    {
+      "path": "apps/admin/public/site-icon.svg",
+      "bytes": 286,
+      "sha256": "4fbf3fc2aa9a5d29a6a9e9be17c8e144fda1f8dc9e6d89ac2fa023f8e806157f"
+    },
+    {
+      "path": "apps/admin/src/api/http.ts",
+      "bytes": 1885,
+      "sha256": "1e8175ecd530710a3eabbdd861bba54efd7bc298392c40d4673cae05f3f1abff"
+    },
+    {
+      "path": "apps/admin/src/api/nfc.ts",
+      "bytes": 5370,
+      "sha256": "66a13b01345b4be3cecaf847b0f1f832f2351695d86df4932f44f343a036e582"
+    },
+    {
+      "path": "apps/admin/src/api/review-prefill.test.ts",
+      "bytes": 2422,
+      "sha256": "32ae8b0620b2fa3fd2aae31d728e423a504d2be7bbd4abd7846a423eac7aeaa9"
+    },
+    {
+      "path": "apps/admin/src/api/review-prefill.ts",
+      "bytes": 2201,
+      "sha256": "18c95aca758aabee3c2ad7b128d5415be90045cf049972c298ba1e6310a7ca27"
+    },
+    {
+      "path": "apps/admin/src/api/types.ts",
+      "bytes": 1562,
+      "sha256": "96682a551462d444695f84c4f84ddd08d1a5d8c624d3995c152a6e856a2add01"
+    },
+    {
+      "path": "apps/admin/src/api/workspace.ts",
+      "bytes": 2948,
+      "sha256": "5f3b4c4701859db309655213e0c63c22ae45da8f19b5dbd02d23d3c167d902b2"
+    },
+    {
+      "path": "apps/admin/src/assets/platforms/dianping.jpg",
+      "bytes": 3670,
+      "sha256": "1ee0ba31a35619f15565d9bb555b5fb5a23af6f1371ddf34c16f1b52e84a0dfe"
+    },
+    {
+      "path": "apps/admin/src/assets/platforms/meituan.jpg",
+      "bytes": 3998,
+      "sha256": "b2b1cda8c6fa7a6fa1763e3461de87962b4e9b50a46ac173555f3d5e884e6567"
+    },
+    {
+      "path": "apps/admin/src/components/AdminList.tsx",
+      "bytes": 4001,
+      "sha256": "2fe8477bc51c16b3b6e48e4dad76db6ffbbae4644da4a3294536667e0f3afbfc"
+    },
+    {
+      "path": "apps/admin/src/components/Dialogs.tsx",
+      "bytes": 7850,
+      "sha256": "d1a96810b37d3173b4389835b2e564b6595139ee79f8f0071e0390d3ad0f0614"
+    },
+    {
+      "path": "apps/admin/src/components/NfcCardEdit.tsx",
+      "bytes": 2745,
+      "sha256": "4224442e13f17dea24af87ee3a4147d2a780233ab93e699ec63a999c0f220f22"
+    },
+    {
+      "path": "apps/admin/src/components/NfcDialogs.tsx",
+      "bytes": 10710,
+      "sha256": "0abac3894aabef83a6df19ee481657561f473406df3a9c1136875b4ad7bec360"
+    },
+    {
+      "path": "apps/admin/src/components/ReviewLinkDecision.tsx",
+      "bytes": 2693,
+      "sha256": "a9a0c59fd86824359de55e5d0cc1d086a13abbb32b4ab3a290241183a81194fe"
+    },
+    {
+      "path": "apps/admin/src/components/admin-lists.css",
+      "bytes": 3512,
+      "sha256": "da6d97843893e2f2dfed080514e493c71fbf4eb713005d742c2a0c19e893eb62"
+    },
+    {
+      "path": "apps/admin/src/hooks/useGeneration.test.tsx",
+      "bytes": 2197,
+      "sha256": "022c880fa44f37f441fde9e2b9164029a05208658e1e6a9d7915facb5e8ab8bc"
+    },
+    {
+      "path": "apps/admin/src/hooks/useGeneration.ts",
+      "bytes": 5215,
+      "sha256": "f9434da25fa5466d5a0604b104123a773bdcea6b839a790201984ef825f59831"
+    },
+    {
+      "path": "apps/admin/src/hooks/usePagedList.ts",
+      "bytes": 1769,
+      "sha256": "38597de558a2d008998269bf7ea9f4099c18e7b0ace9ee68f7239633567fd0df"
+    },
+    {
+      "path": "apps/admin/src/main.tsx",
+      "bytes": 2276,
+      "sha256": "1663d50b514a0872339fc0ba7f8574f3e43ffaa7841cd2b82714bc0622f0fa5f"
+    },
+    {
+      "path": "apps/admin/src/session.test.ts",
+      "bytes": 3396,
+      "sha256": "d4ac00cb6ccd62890ab906e6238c664db6de81340cf8588579a5035c31303433"
+    },
+    {
+      "path": "apps/admin/src/session.ts",
+      "bytes": 4215,
+      "sha256": "98855efc820d9fb4ba7e60173a818b2da59c370cb4ee83a9bda05316dbead483"
+    },
+    {
+      "path": "apps/admin/src/styles.css",
+      "bytes": 9142,
+      "sha256": "18bfe299d73763703a403ba518fff6ccb773bddb278a1ad172d460152af5e9b3"
+    },
+    {
+      "path": "apps/admin/src/views/Admin.tsx",
+      "bytes": 19839,
+      "sha256": "1ebcd912fd58ad2fdfa44396f5e3e571922c28a3c62d127991798ba9945ab82c"
+    },
+    {
+      "path": "apps/admin/src/views/Login.tsx",
+      "bytes": 3588,
+      "sha256": "e3dbcd8fb88a3c2eb599af6fa7c76889517b4b8388ad9a5f26fe81728ad57b63"
+    },
+    {
+      "path": "apps/admin/src/views/Nfc.tsx",
+      "bytes": 22826,
+      "sha256": "515a6f24d6a1aeeecda55271431c1d2df8c632d7c09ee6df83f4f563014b4433"
+    },
+    {
+      "path": "apps/admin/src/views/PublicEntry.tsx",
+      "bytes": 6689,
+      "sha256": "9b630a4353050b6d60f191d27ba4c7f9f41a11b1a852a471dec382579c878664"
+    },
+    {
+      "path": "apps/admin/tsconfig.json",
+      "bytes": 417,
+      "sha256": "431c8123ece0404e5d143fd8a0a5e79a157865db7561b2a3f8d9b7484a9b5cfc"
+    },
+    {
+      "path": "apps/admin/vite.config.ts",
+      "bytes": 150,
+      "sha256": "d2728a0950e4a8feece3c5ff1663fd52dc890818a258b42c790dea788e011b36"
+    },
+    {
+      "path": "apps/nfc-writer-android/README.md",
+      "bytes": 6488,
+      "sha256": "26c9315151141944b147eb5cd4b816c224ad888c0b57b82d1d6a722f47d56f17"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/build.gradle.kts",
+      "bytes": 3949,
+      "sha256": "f366a8b6abf5061f5cc9a8c49c42ecde83a561a200d24f6be3f85fd1364a2f64"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/schemas/com.autopraise.nfcwriter.data.WriterDatabase/1.json",
+      "bytes": 1928,
+      "sha256": "02134e86083b9766c1eadcab4cbd320fa04fda4deb63a52551c47625f2a128ce"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/schemas/com.autopraise.nfcwriter.data.WriterDatabase/2.json",
+      "bytes": 5317,
+      "sha256": "466057e57d76bc7d4cd7a1e55bcfbfda1366d9cce61cfc840f4042803f693332"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/schemas/com.autopraise.nfcwriter.data.WriterDatabase/3.json",
+      "bytes": 5712,
+      "sha256": "833e8df891f8fc7fada042d111aa7c3427f4500bfcf92d02566e2d3f608f33b7"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/schemas/com.autopraise.nfcwriter.data.WriterDatabase/4.json",
+      "bytes": 6951,
+      "sha256": "790b6afc2594c5c09b20955df9f1219182179a4010bee399a42be3c676aa0e13"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/androidTest/java/com/autopraise/nfcwriter/ReviewEditorTest.kt",
+      "bytes": 12553,
+      "sha256": "38747c449338c2fe38cfcb4dd01a0dca2bbf26eb1b67bd579086015b355c7d7b"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/debug/AndroidManifest.xml",
+      "bytes": 156,
+      "sha256": "8f24b94bf6509ebdd5f65622a0e2939f7cc50cecd66cf8755eb8ff15d2d5c755"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/debug/res/xml/nfc_test_network.xml",
+      "bytes": 494,
+      "sha256": "487e4c5346ee12f23f297895694fe4172c618659436a32da16765ce62d704f73"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/AndroidManifest.xml",
+      "bytes": 1015,
+      "sha256": "4fcd45080ad844adb03d02703f4756d0ac569bc609decbda354632e40b5989d4"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/MainActivity.kt",
+      "bytes": 5853,
+      "sha256": "45d5359edbd8a65fbc2afb93fba9892937004e7d6b9fd56b44cb1629dde43dad"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/PrivacyConsent.kt",
+      "bytes": 1605,
+      "sha256": "3842797fc91f4b5463f5f212000e10ad5b2278c96aadcd375eb08f7595d59ec7"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/WriterViewModel.kt",
+      "bytes": 22208,
+      "sha256": "2bd2eb8eea9209ae0d95ea74201c8b7e0a9142828f9bdf793c4106fe464d102d"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/data/LocalJournal.kt",
+      "bytes": 6226,
+      "sha256": "c7a5e29e9ee9942057473cf4a94adf54eb200162b5d830f4cfbd957c11ec5a87"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/nfc/AndroidTagPort.kt",
+      "bytes": 2359,
+      "sha256": "a6bf0c7b93c022c67bddee72f34c6bc83d1e8ac3affe94ae47a643abb0aee4f4"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/remote/LiveCard.kt",
+      "bytes": 2074,
+      "sha256": "cb38befade244861c002ce38cba17e33749ca6f97f14a19a7ab6ac0959f26a7a"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/remote/RemotePersistence.kt",
+      "bytes": 1737,
+      "sha256": "53147d9756bd7822a2baf86de35d5cdf24dc176e60a5a54c701d89c4df6de193"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/remote/RemoteSession.kt",
+      "bytes": 17102,
+      "sha256": "447e0642e36a6f5c61eb3d41ac3aa68d81d708c638a6cb55ad7fef803619933f"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/remote/RemoteWriter.kt",
+      "bytes": 4792,
+      "sha256": "3e1fc9afbb862d39527aa268718ae05673f11d0b82212e5c43012c3cdbf1aa72"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/remote/ResultUploadWorker.kt",
+      "bytes": 2031,
+      "sha256": "a2175c40edb053b3c2a0ddaab7f85c15e5ecb3091e26a5d9d6bb7884481cfa51"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/remote/TerminalApi.kt",
+      "bytes": 3275,
+      "sha256": "a0dd74c9eda88c15c5289019fd44aa5b146143056a0b671c798453dec0a9cf88"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/remote/TerminalNotices.kt",
+      "bytes": 2261,
+      "sha256": "ea3911c4f3f61b8a4a7db010ad9477010d906a095c6d85531167d909b6bb0aed"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/remote/TerminalVault.kt",
+      "bytes": 2368,
+      "sha256": "8840d2548a8279f842990ead9a279a871fd9a971045599393b8808306095e83c"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/ui/PrivacyScreen.kt",
+      "bytes": 4676,
+      "sha256": "16b1ec5e6a8911f31fdcc433e287a1042684105b3787a6ab70bf17d2727bc950"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/ui/ReviewLinkDialog.kt",
+      "bytes": 5776,
+      "sha256": "3b71be110841d5f500f094bf8993f0d65a16bf925ffc3bd0ac5b0adf401107b1"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/java/com/autopraise/nfcwriter/ui/WriterScreen.kt",
+      "bytes": 30685,
+      "sha256": "a0f9ea67334feb3245f24bd6dc3877b74a8a0e347d0cac0de1228e145ca25b0f"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/main/res/drawable/ic_nfc.xml",
+      "bytes": 1132,
+      "sha256": "eef92b094e88a333729bcd94532d38a1c4740e016388b6ec54637cad9ebd9178"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/test/java/com/autopraise/nfcwriter/AndroidNdefAndJournalTest.kt",
+      "bytes": 3248,
+      "sha256": "88f6f4659584d0563330d72798436228921dab39d7157330b3dc3445bbe40d29"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/test/java/com/autopraise/nfcwriter/PrivacyConsentTest.kt",
+      "bytes": 1716,
+      "sha256": "fa30fa7c868e91503c914190971aae53468dc1eead2a967a5309dca513528668"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/test/java/com/autopraise/nfcwriter/ReadRefreshTest.kt",
+      "bytes": 3406,
+      "sha256": "2d3d2f0ddb706f45e703eaaf7b6a9c51522c7a5f2a68606f5c05de8eb4999440"
+    },
+    {
+      "path": "apps/nfc-writer-android/app/src/test/java/com/autopraise/nfcwriter/RemoteMigrationTest.kt",
+      "bytes": 3236,
+      "sha256": "ffbdd9000a944d32d197979961cf166400ca3398240fc345d8c40e8b7a80fd77"
+    },
+    {
+      "path": "apps/nfc-writer-android/build.gradle.kts",
+      "bytes": 295,
+      "sha256": "a224324402495263cce3bc3211896f55c5d1c44cf556029e34755e4e73823fdb"
+    },
+    {
+      "path": "apps/nfc-writer-android/core/build.gradle.kts",
+      "bytes": 112,
+      "sha256": "9b76d20392ffb23bce7e3a72eae25da1c6bd2a5bad8dcffccf36b2e86d68d7a3"
+    },
+    {
+      "path": "apps/nfc-writer-android/core/src/main/kotlin/com/autopraise/nfcwriter/core/NfcEngine.kt",
+      "bytes": 7249,
+      "sha256": "93f418b9dcdb31d58911e3db8c7418bded052714b0bf7b9cdab835a135f3b28c"
+    },
+    {
+      "path": "apps/nfc-writer-android/core/src/main/kotlin/com/autopraise/nfcwriter/core/ReviewLinkConverter.kt",
+      "bytes": 5630,
+      "sha256": "e69a6c92cc087a9b18c5aaeaeb4f2e091c94382cb0174f1c8c1583ebc528c35c"
+    },
+    {
+      "path": "apps/nfc-writer-android/core/src/test/kotlin/com/autopraise/nfcwriter/core/NfcEngineTest.kt",
+      "bytes": 8818,
+      "sha256": "7587c79eb9e482e19f5fa87b1de1f5f52c7b918a12735a9b39e51267b97b71a4"
+    },
+    {
+      "path": "apps/nfc-writer-android/core/src/test/kotlin/com/autopraise/nfcwriter/core/ReviewLinkConverterTest.kt",
+      "bytes": 2723,
+      "sha256": "5334638a7b7c90d20cdece9d842fffd1a318990d4e5e57db72fba6798e57f7af"
+    },
+    {
+      "path": "apps/nfc-writer-android/gradle.properties",
+      "bytes": 129,
+      "sha256": "68f72f2a2a510b7adb14c70b2a0047fa382fc4d22c8e38582b802b73db4955ad"
+    },
+    {
+      "path": "apps/nfc-writer-android/gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 43583,
+      "sha256": "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046"
+    },
+    {
+      "path": "apps/nfc-writer-android/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 343,
+      "sha256": "d8db1b8efea77cc3ddf9349acad5ba28c3358d2d7a151f2a9ac9c49b3b042738"
+    },
+    {
+      "path": "apps/nfc-writer-android/gradlew",
+      "bytes": 8762,
+      "sha256": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3"
+    },
+    {
+      "path": "apps/nfc-writer-android/gradlew.bat",
+      "bytes": 2966,
+      "sha256": "57931b17dd228e5c24dac90e815d0bf82477e831a4618dfab4136f5446b42a9f"
+    },
+    {
+      "path": "apps/nfc-writer-android/settings.gradle.kts",
+      "bytes": 297,
+      "sha256": "00d49e83a7ee9a2d3fc8734674429d6bbb05fb39df3fddb70b18377930cf77ef"
+    },
+    {
+      "path": "apps/server/.env.example",
+      "bytes": 611,
+      "sha256": "9942a63d766ad3501489af15d6dcb8b5ac29f5625d1874631a3530be4e67e579"
+    },
+    {
+      "path": "apps/server/.gitattributes",
+      "bytes": 20,
+      "sha256": "d711b6ba64c7208f3059111e2a74a2453348584bef1fec237198ad08befe28b9"
+    },
+    {
+      "path": "apps/server/.gitignore",
+      "bytes": 111,
+      "sha256": "9c8462f887746191d721b70498213b592334f599a8d7c6c6f7ac0d9fec7fb28c"
+    },
+    {
+      "path": "apps/server/.oxlintrc.json",
+      "bytes": 216,
+      "sha256": "7b40d890e22052eb2deb1fd77affa3faedb26192a747c6e3abc261b9ad1787ea"
+    },
+    {
+      "path": "apps/server/.prettierrc",
+      "bytes": 56,
+      "sha256": "30d23aaa5811720602dec802795cbc172c65bc56eb8c683fc5b12c10dcb05563"
+    },
+    {
+      "path": "apps/server/AGENTS.md",
+      "bytes": 1235,
+      "sha256": "c7a8775fd76ae068dfa8fb154b87fd9434609a413ef1d5627a75be05df8593a6"
+    },
+    {
+      "path": "apps/server/README.md",
+      "bytes": 3876,
+      "sha256": "6db1576f4f696dfc607c196f41fbd9b5ec119d25607115fd80fc102095479be8"
+    },
+    {
+      "path": "apps/server/generated/prisma/browser.ts",
+      "bytes": 1804,
+      "sha256": "bca98e204ee8962d66278ebd806472c9f3baf33a4db04ffdbb7d624c89b722ea"
+    },
+    {
+      "path": "apps/server/generated/prisma/client.ts",
+      "bytes": 2770,
+      "sha256": "68629a6277aa439fd21ffc56df7c28a2c0fefc9ba247daa9daea3c5e3574b872"
+    },
+    {
+      "path": "apps/server/generated/prisma/commonInputTypes.ts",
+      "bytes": 58524,
+      "sha256": "d96b66cacb355b1373a3cdba490f098dacd9eadf900fd119f481fec1b13e751d"
+    },
+    {
+      "path": "apps/server/generated/prisma/enums.ts",
+      "bytes": 2529,
+      "sha256": "97e99491388760124258ce020632199597b6a45b91e6cbe45f5dec018d7e7bb3"
+    },
+    {
+      "path": "apps/server/generated/prisma/internal/class.ts",
+      "bytes": 106870,
+      "sha256": "273a4f3b9c032fdb73bb981f1f2d4e9bfdd07870d429d2b26163a62c83e450e2"
+    },
+    {
+      "path": "apps/server/generated/prisma/internal/prismaNamespace.ts",
+      "bytes": 73356,
+      "sha256": "4c403ec4aaa9299dec024b754ddde45374e82d73e65ba7697f910c97c7ce0945"
+    },
+    {
+      "path": "apps/server/generated/prisma/internal/prismaNamespaceBrowser.ts",
+      "bytes": 8895,
+      "sha256": "70a6178ec3e7fb71d5fce4a8bb3b1405ea1aea276ebc161b3de5fc72564ab86b"
+    },
+    {
+      "path": "apps/server/generated/prisma/models.ts",
+      "bytes": 930,
+      "sha256": "2ab80858ece287aace2b2bf3220f355a7b9af00a998f261964c4f559a2cbbab2"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/AccessEvent.ts",
+      "bytes": 53988,
+      "sha256": "8e69c53e4fa022ae18b3aae2502311c9c68990dde8df5c667d387af00e280a7b"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/AuditLog.ts",
+      "bytes": 64864,
+      "sha256": "ab44b204846c0cd7ea90486be7761ce6304c68908b64cfca8618406ce32735d8"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/ConfigVersion.ts",
+      "bytes": 44092,
+      "sha256": "d2452faa98e6c906e45973c8abb99bb2dfc23b1b19b5e6f820a86966f30d22d8"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/Device.ts",
+      "bytes": 89821,
+      "sha256": "0082093fc3bc40c8c4b63c6271e501fb082078f4436af2c11ce26a3698268408"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/DeviceBinding.ts",
+      "bytes": 59482,
+      "sha256": "3ec8e75b585b274144210ba378946833fe9e53e1ffbdd076d334a44f53c653d8"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/ImportJob.ts",
+      "bytes": 70423,
+      "sha256": "d56ac602149be4ac6a58bfedf6072bf718f4b1444b87b565f3f0882dbebb69e7"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/Merchant.ts",
+      "bytes": 86864,
+      "sha256": "8dd0e135591dc046d2e51da587348f8572eecdc759d0e03b261f19c5afdf95ca"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/Product.ts",
+      "bytes": 92490,
+      "sha256": "2eabb51b61b5b8b19d687af4b0124a91dfd90ec310125e90e35652e6e3a7db19"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/ProductPlatformMapping.ts",
+      "bytes": 63206,
+      "sha256": "b62580ab598e48b25a3eaf63d8e30684ea54ec71cbba0795615e2b486517bb5b"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/ReviewDraft.ts",
+      "bytes": 109673,
+      "sha256": "ef059a0fd2bf175ff288e05904bdac687a24fe0c2b52807e087ad41304903e2a"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/Store.ts",
+      "bytes": 90509,
+      "sha256": "ab94d7f2816a7399337f0c268aaeadfe315b60e3041e9e2469f0a5c614aca1a1"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/SyncJob.ts",
+      "bytes": 46467,
+      "sha256": "36dbe473196e0ca67cc7771bd62baef294b9d2f0eb257a39312cf0f5052d7476"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/User.ts",
+      "bytes": 71893,
+      "sha256": "a4616d7412a4d1624c53953b1cedeb59a8cf6ed44df45e03ca295e6d8942508e"
+    },
+    {
+      "path": "apps/server/generated/prisma/models/UserStoreScope.ts",
+      "bytes": 55432,
+      "sha256": "ab70682387a32ba58bac21d772c780b386717c5f3f49a2d84c33ab9fa7db13c4"
+    },
+    {
+      "path": "apps/server/nest-cli.json",
+      "bytes": 179,
+      "sha256": "84dc81177a0db2270bd71242b910f07982c56eec68285694c9cbffc3911912ba"
+    },
+    {
+      "path": "apps/server/package-lock.json",
+      "bytes": 320037,
+      "sha256": "7935ca0060750db406f50a58a0549676df4239bfe1dd1733218fd2a176b03f77"
+    },
+    {
+      "path": "apps/server/package.json",
+      "bytes": 2881,
+      "sha256": "48fbc188eb34d8be2226c1f7da86d7080cad94a736590c5eef7b779adb2062d7"
+    },
+    {
+      "path": "apps/server/prisma.config.ts",
+      "bytes": 499,
+      "sha256": "bc0743a0e01307f342c88246ae46121530e107259bd55151f964e07a6f8707c6"
+    },
+    {
+      "path": "apps/server/prisma/migrations/20261104103229_init/migration.sql",
+      "bytes": 12066,
+      "sha256": "9c3bdbbfd5eb65f1943816d9d4213757fba17cb33472fb8500723fd8435f797c"
+    },
+    {
+      "path": "apps/server/prisma/migrations/20261105013000_auth_sessions/migration.sql",
+      "bytes": 747,
+      "sha256": "a2cc26e06e1cd07b40d8ad417983fb626e4cae49d591334c8dea604f30987777"
+    },
+    {
+      "path": "apps/server/prisma/migrations/20261105040000_generation_tasks/migration.sql",
+      "bytes": 1275,
+      "sha256": "03f18d1298dbc5629a397ccdaa876a735acac8cf09edfc3bc3b20ea8c1ad4cd0"
+    },
+    {
+      "path": "apps/server/prisma/migrations/20261105060450_store_review_links/migration.sql",
+      "bytes": 115,
+      "sha256": "52bf396c7a93c87b8be50a98fb9fe33a46c9bd72f2c9350e01f3dbebde623621"
+    },
+    {
+      "path": "apps/server/prisma/migrations/20261117090000_nfc_remote_writer/migration.sql",
+      "bytes": 9364,
+      "sha256": "78088c1c8a392f800c642b3bd2bc9ad38221563a2a3984b7ed255d3fc21b7bca"
+    },
+    {
+      "path": "apps/server/prisma/migrations/20261118120000_nfc_card_registry/migration.sql",
+      "bytes": 1854,
+      "sha256": "b3784223dd5a1f72bb8aa980ae52fae1a74e75fe3eb0a6a31e838f0b75d85cc4"
+    },
+    {
+      "path": "apps/server/prisma/migrations/20261118130000_review_link_approval/migration.sql",
+      "bytes": 654,
+      "sha256": "5d3f764d1ad42c1a85ec61e880beff6da65120ed456de88afe571c33eade2a15"
+    },
+    {
+      "path": "apps/server/prisma/migrations/20261120120000_nfc_terminal_retention/migration.sql",
+      "bytes": 207,
+      "sha256": "ac2800f870c341543ebfab7af52fd6b9d1eb3cf6473990f8e62ff371fb7d17c8"
+    },
+    {
+      "path": "apps/server/prisma/migrations/migration_lock.toml",
+      "bytes": 128,
+      "sha256": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900"
+    },
+    {
+      "path": "apps/server/prisma/schema.prisma",
+      "bytes": 15384,
+      "sha256": "34ab4b4c579e643eb1938e949de77aaa1ab9a539b3a7a425734b31213893fb2c"
+    },
+    {
+      "path": "apps/server/skills-lock.json",
+      "bytes": 2425,
+      "sha256": "062224458a1e7e2ba4f58ca442f77d07e7c212e4e17640059a4a42c20697a725"
+    },
+    {
+      "path": "apps/server/src/app.controller.spec.ts",
+      "bytes": 690,
+      "sha256": "db7d0d15ef8c1a764e69bbfba11ab035fb50e185bbb0feba639dd441a6d293f3"
+    },
+    {
+      "path": "apps/server/src/app.controller.ts",
+      "bytes": 353,
+      "sha256": "076e63c3a00f1aeef43bfb1ae1ce750f9ab25c1ac4dde1a5810d835438921867"
+    },
+    {
+      "path": "apps/server/src/app.module.ts",
+      "bytes": 2269,
+      "sha256": "fe4278c6128203a25e6f4d2fe93e65c68caed04be6d838b490f79db564c30b25"
+    },
+    {
+      "path": "apps/server/src/common/common.module.ts",
+      "bytes": 208,
+      "sha256": "71e8dc2a086b7d03b1ea02a47944ea54d08234cdb11f7f983fc77e68a96cdf6f"
+    },
+    {
+      "path": "apps/server/src/common/config.module.ts",
+      "bytes": 561,
+      "sha256": "003413f3fd82b35e9acf563c907e7eb1575336519c506c7152d85bc3d043b6de"
+    },
+    {
+      "path": "apps/server/src/common/environment.ts",
+      "bytes": 3880,
+      "sha256": "385252b07d3c5b1b00db7f074926e6fcf4258a68c670f46d51a754e51da00496"
+    },
+    {
+      "path": "apps/server/src/common/filters/all-exceptions.filter.ts",
+      "bytes": 3045,
+      "sha256": "0767c592fa352618b92aaf0b8a798c414a2f6a449b91be4b703506af6ae70ddb"
+    },
+    {
+      "path": "apps/server/src/common/log-redaction.ts",
+      "bytes": 1401,
+      "sha256": "4fb90053664fb6a48051f8e72bd9df74afc56cbc2f52ceb35ce2ee5e27883a8a"
+    },
+    {
+      "path": "apps/server/src/common/logger.module.ts",
+      "bytes": 989,
+      "sha256": "146f5c7a1b0a404520e99db1450773f4225f44d4ea5bd93b16b292c347a0dc3e"
+    },
+    {
+      "path": "apps/server/src/common/middleware/trace-id.middleware.ts",
+      "bytes": 1335,
+      "sha256": "06468bfb2e1d08ba5bd2ab409cc0c8dde289b606770a7e99bb3e312e7acaf338"
+    },
+    {
+      "path": "apps/server/src/common/pagination.dto.ts",
+      "bytes": 888,
+      "sha256": "d80b649285c417d81ffa3f317768b7968ea257f6d149ffee7214b369490feaed"
+    },
+    {
+      "path": "apps/server/src/common/prisma.service.ts",
+      "bytes": 893,
+      "sha256": "53df4e115ff3fea2aae992ee5c8ae6154bc5cd9d4f56e6d4610ac0bd23aa1576"
+    },
+    {
+      "path": "apps/server/src/common/readiness.controller.ts",
+      "bytes": 738,
+      "sha256": "e50951d512ea258cb6c101af3455276be654f80c8394604d32c91babc1c11004"
+    },
+    {
+      "path": "apps/server/src/common/redis.service.ts",
+      "bytes": 634,
+      "sha256": "d682de31bb728ad0323ca1238ed273bf89d7f46546aeb37e9a2628fe9da30ad3"
+    },
+    {
+      "path": "apps/server/src/common/token-ttl.ts",
+      "bytes": 426,
+      "sha256": "0cd176ce1896e280d8b28a6af406b13c24e4cc3f7a22b4bb222684fa50c92c51"
+    },
+    {
+      "path": "apps/server/src/configure-app.ts",
+      "bytes": 3271,
+      "sha256": "ac85a795413490771169dbc04ed28fd3a63f28ec75c767816569f030b0b99297"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/browser.ts",
+      "bytes": 2960,
+      "sha256": "e1949093bf81e03b3054b0c64107e82198ced63896b63ce5abba53938290583c"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/client.ts",
+      "bytes": 3926,
+      "sha256": "0238d6a307e29439ba35fc260a858665b098037b1e9547119b755cdbeb1547d1"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/commonInputTypes.ts",
+      "bytes": 59560,
+      "sha256": "6b182b9e014d8f1fdc50364e9ba96f1a70149c3d59b30d96c0ebbfb6a656fd21"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/enums.ts",
+      "bytes": 2529,
+      "sha256": "97e99491388760124258ce020632199597b6a45b91e6cbe45f5dec018d7e7bb3"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/internal/class.ts",
+      "bytes": 209426,
+      "sha256": "40a8383b437c7658c421eebb77b076a728144a860b05307841d15b3a6620eca7"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/internal/prismaNamespace.ts",
+      "bytes": 122437,
+      "sha256": "778732e9f4a9077fea43fd38d47a121ba3b09578f37a2e88dc3eaadb08b95cac"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/internal/prismaNamespaceBrowser.ts",
+      "bytes": 15705,
+      "sha256": "9b5379a6b2c9767d7be7f5cbfaf78a46eb00b5dbd3387d28e7ebda37d397f571"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models.ts",
+      "bytes": 1558,
+      "sha256": "12141a89dcaa149cf56cc53565a65d103c79a3e0c574632626108c0aea9f0ada"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/AccessEvent.ts",
+      "bytes": 53988,
+      "sha256": "8e69c53e4fa022ae18b3aae2502311c9c68990dde8df5c667d387af00e280a7b"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/AuditLog.ts",
+      "bytes": 64864,
+      "sha256": "ab44b204846c0cd7ea90486be7761ce6304c68908b64cfca8618406ce32735d8"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/AuthSession.ts",
+      "bytes": 55966,
+      "sha256": "913c5040cf154ead4def65d3787ce86288aacfe5352e393d44f16ff430c41748"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/ConfigVersion.ts",
+      "bytes": 44092,
+      "sha256": "d2452faa98e6c906e45973c8abb99bb2dfc23b1b19b5e6f820a86966f30d22d8"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/Device.ts",
+      "bytes": 115439,
+      "sha256": "4479ae5aec566f3dde797b4ad2b4abfa4442836bae8dbbf04da836f2dcb00d1a"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/DeviceBinding.ts",
+      "bytes": 59482,
+      "sha256": "3ec8e75b585b274144210ba378946833fe9e53e1ffbdd076d334a44f53c653d8"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/GenerationTask.ts",
+      "bytes": 69579,
+      "sha256": "f9bf5a7cfd5ae803eb9f74311e39479c3e2f8ed60ec792d6ce6fa7ac3d7e5ecd"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/ImportJob.ts",
+      "bytes": 70423,
+      "sha256": "d56ac602149be4ac6a58bfedf6072bf718f4b1444b87b565f3f0882dbebb69e7"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/Merchant.ts",
+      "bytes": 114851,
+      "sha256": "ffc3d84060d913729c13f279d7f002ebcfcc71acdc2345ffb0b9e69faba8d371"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcAttempt.ts",
+      "bytes": 91220,
+      "sha256": "aa25d50d50ac57553a0aa8f4fbb20cb76afe0ce8361f340ad00db7a01f030e09"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcBatch.ts",
+      "bytes": 74798,
+      "sha256": "01dc647fe82c664f7f99903fc06705caaaa3bb1dc2c25500567f5184d64d7aa2"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcCard.ts",
+      "bytes": 54138,
+      "sha256": "0491f5f20e5207f01ae54ce6c8d0a206b9366464fce0250e6807d70083d36a54"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcCredential.ts",
+      "bytes": 55424,
+      "sha256": "2883699d5415618efaa695ca9be9d2d982497ea99b1de8cd18d64743a1621b90"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcDetection.ts",
+      "bytes": 52235,
+      "sha256": "8e72089d8c7fbb03ef7d61336c084d4af2cb3c204fe2d80b90db95c17366aaf1"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcEvent.ts",
+      "bytes": 52147,
+      "sha256": "74e13d4424f6cffd3e0eb74dd5a6568600c79dfabcca3a0d40413c5bac7422d1"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcImport.ts",
+      "bytes": 45651,
+      "sha256": "f545db36611bea94daaa5f6565ed1cc648b16701c8c6c350a6db74af644e234f"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcPairing.ts",
+      "bytes": 46072,
+      "sha256": "68aa4b9f9e765d07d241e7f0487a05e9dbd7f8e482efd3d83a4d290f39f62898"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcRequest.ts",
+      "bytes": 39500,
+      "sha256": "757d8557562e22f4f68921facc46fc93096578bfba74365325a19d8a5e3734fd"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcTask.ts",
+      "bytes": 133383,
+      "sha256": "9a7c9173ea6b58c619ad6136c1f71846d415198649c621972f9c5749d7bbf792"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/NfcTerminal.ts",
+      "bytes": 121916,
+      "sha256": "8e4e278f8a214802a0c170d642b80237440d3825ff6483e02d0153c588b943ea"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/Product.ts",
+      "bytes": 92490,
+      "sha256": "2eabb51b61b5b8b19d687af4b0124a91dfd90ec310125e90e35652e6e3a7db19"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/ProductPlatformMapping.ts",
+      "bytes": 63206,
+      "sha256": "b62580ab598e48b25a3eaf63d8e30684ea54ec71cbba0795615e2b486517bb5b"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/ReviewDraft.ts",
+      "bytes": 109582,
+      "sha256": "eb41cdb16fc8c90f3e912620717619bcdac358707acca50bd9cdf725eff58a51"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/Store.ts",
+      "bytes": 126138,
+      "sha256": "029355d5d5eb378abec8a10e200adac2b5e41f612b8096e96849a3c01ba5b345"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/StoreReviewLinkRequest.ts",
+      "bytes": 58495,
+      "sha256": "403c26a2d3344966b24e1a921efe72defb1fa8bcec0f8c674ea189e947cc298d"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/SyncJob.ts",
+      "bytes": 46467,
+      "sha256": "36dbe473196e0ca67cc7771bd62baef294b9d2f0eb257a39312cf0f5052d7476"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/User.ts",
+      "bytes": 79039,
+      "sha256": "e9d83097feb86e623f3ea32bac32ba5b9afb45b7d172d14b2c99f6aa77109634"
+    },
+    {
+      "path": "apps/server/src/generated/prisma/models/UserStoreScope.ts",
+      "bytes": 55432,
+      "sha256": "ab70682387a32ba58bac21d772c780b386717c5f3f49a2d84c33ab9fa7db13c4"
+    },
+    {
+      "path": "apps/server/src/main.ts",
+      "bytes": 464,
+      "sha256": "9cb6de846bd6223287206e13f8e43f03142a622f5e1099e7046539b80236444d"
+    },
+    {
+      "path": "apps/server/src/modules/auth/admin-read.controller.ts",
+      "bytes": 3038,
+      "sha256": "49143db516f40426fdea4b2d878549ec2d1da8b63104a606b9bca1c680c505c7"
+    },
+    {
+      "path": "apps/server/src/modules/auth/auth-rate-limiter.ts",
+      "bytes": 1367,
+      "sha256": "32c98acd9130e556a1e0a5a0e6f5b7f00688f25189b53d13ce57422c714ca910"
+    },
+    {
+      "path": "apps/server/src/modules/auth/auth.controller.ts",
+      "bytes": 2653,
+      "sha256": "b6ca2e0ea8a7cb159a32bca6d9be6e1041fc0467cc46744cff5e8685b6b2d9c3"
+    },
+    {
+      "path": "apps/server/src/modules/auth/auth.decorators.ts",
+      "bytes": 334,
+      "sha256": "d12ac950ff0cd197067a878ea3e9374c8837b046eec7fa6955b75951096e403e"
+    },
+    {
+      "path": "apps/server/src/modules/auth/auth.dto.ts",
+      "bytes": 368,
+      "sha256": "bb0c97ade4d0ace54036ade35ceaeab40d16e16a948ad9a50b5fa1990abcd6f7"
+    },
+    {
+      "path": "apps/server/src/modules/auth/auth.module.ts",
+      "bytes": 1526,
+      "sha256": "80a729f5c64ee9a91068243539aaafa589c240c4f93abd51ce5c121640268441"
+    },
+    {
+      "path": "apps/server/src/modules/auth/auth.service.ts",
+      "bytes": 2709,
+      "sha256": "2569f547751904c042c8a3fb19d3f069f7d0e484a945a0fcf3c2d4ffd06825ae"
+    },
+    {
+      "path": "apps/server/src/modules/auth/auth.types.ts",
+      "bytes": 1306,
+      "sha256": "567df8e5aa35a6d6711778e253a8fba1fcdbd0ee3609d65d31a1d8beba58d700"
+    },
+    {
+      "path": "apps/server/src/modules/auth/bootstrap-admin.ts",
+      "bytes": 1378,
+      "sha256": "b7efb4387e2a1256294e19a81d23ca4aebfb8bfe76e7c1eafdc2a97029d4e348"
+    },
+    {
+      "path": "apps/server/src/modules/auth/browser-session.service.ts",
+      "bytes": 3869,
+      "sha256": "79339da27ef4e6cb3cf9fce891c8a75b2542905951642940fab9960ffcfce5c0"
+    },
+    {
+      "path": "apps/server/src/modules/auth/data-scope.service.ts",
+      "bytes": 1215,
+      "sha256": "50623771c6722848c4f142535eacfb7dd9cd8d08a63ae60cfd702537c4197144"
+    },
+    {
+      "path": "apps/server/src/modules/auth/guards/jwt-auth.guard.ts",
+      "bytes": 603,
+      "sha256": "3c4641034d4242845d9365dc21e9540912fd80e1e4d80a1b7ca120c053a5b7f8"
+    },
+    {
+      "path": "apps/server/src/modules/auth/guards/roles.guard.ts",
+      "bytes": 879,
+      "sha256": "70f18e63c61e71a7e14419b617bec24f4a84ec393106e85711e3319ca7e3cf0e"
+    },
+    {
+      "path": "apps/server/src/modules/auth/session.service.ts",
+      "bytes": 4207,
+      "sha256": "02fe9e113b74b6a4aa746bb39ab45cca5c1154a1162427efa5240ff240c1673f"
+    },
+    {
+      "path": "apps/server/src/modules/auth/strategies/jwt.strategy.ts",
+      "bytes": 1148,
+      "sha256": "e0d3e07e5da0791ceabb42e7425ea0653696ac0b3c70f06514cbd8fede132f0e"
+    },
+    {
+      "path": "apps/server/src/modules/entries/entries.controller.ts",
+      "bytes": 2192,
+      "sha256": "53fd5e54108bbcd5f5e8924c5f445cfa130cbe714b33f8ffc89c12fa170b19cc"
+    },
+    {
+      "path": "apps/server/src/modules/entries/entries.dto.ts",
+      "bytes": 637,
+      "sha256": "f377d5318db4ad27445ae1cf30e00faa4ef3227369aa023856f6b4ac18d6af6e"
+    },
+    {
+      "path": "apps/server/src/modules/entries/entries.module.ts",
+      "bytes": 850,
+      "sha256": "9fe36179d212e267af2bca9235a635d97a10097f26d0f28b156d7b451ec7f3c1"
+    },
+    {
+      "path": "apps/server/src/modules/entries/entries.service.ts",
+      "bytes": 8619,
+      "sha256": "bc7193c212f4174768f7ed55cc59b483cc26dfe3cf927d06dbd17a00cf612a0e"
+    },
+    {
+      "path": "apps/server/src/modules/generation/agnes.provider.ts",
+      "bytes": 4942,
+      "sha256": "6dec5494eb215711c990847654a73afb439fbf28b7db07d8a29d10bcbbc6090a"
+    },
+    {
+      "path": "apps/server/src/modules/generation/generation-access.service.ts",
+      "bytes": 2309,
+      "sha256": "2f3f923c5115d4ee4f2ecf2234f8be1aa656f12e88c5e75630504d279cc80d20"
+    },
+    {
+      "path": "apps/server/src/modules/generation/generation-runner.service.ts",
+      "bytes": 7081,
+      "sha256": "e4248218c9520d2dc1047df72082bd05d5155393ea5c431573af97c14d17abc4"
+    },
+    {
+      "path": "apps/server/src/modules/generation/generation.controller.ts",
+      "bytes": 2341,
+      "sha256": "e13292ea88907f33ce0c519b4f2aa1570a8c3209bd535f0b00cbb6d1e0094932"
+    },
+    {
+      "path": "apps/server/src/modules/generation/generation.dto.ts",
+      "bytes": 567,
+      "sha256": "b75746a013200118278f43a8f3fe7666eefe68309b4f8a6e348d5706c7cc02eb"
+    },
+    {
+      "path": "apps/server/src/modules/generation/generation.module.ts",
+      "bytes": 1085,
+      "sha256": "e1d71aef21d843f57a6822798756a9b42d8aa68ae718928507e760a81bf2761a"
+    },
+    {
+      "path": "apps/server/src/modules/generation/generation.service.ts",
+      "bytes": 6268,
+      "sha256": "945d2a8ad72560c9000ad7f8bbbd37e54528a7d13394c11e8d03ddf657199010"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/README.md",
+      "bytes": 1736,
+      "sha256": "75d069a911dd93ebea417f1e434201d47460f4d4e3f61f1f8941368c95aee2c8"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-admin.ts",
+      "bytes": 27876,
+      "sha256": "357aca4264901ff83afd470e375072707c59a613ed9c4d47f8aa8f489ca76038"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-cards.ts",
+      "bytes": 10411,
+      "sha256": "be1dc11dce68668127c6978495be707a94e92d73e528c2acee19fa19579d7a6d"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-common.spec.ts",
+      "bytes": 5103,
+      "sha256": "70dc2ab417cc26dfb04d17da14409d8f02901a1e42cc90397f66cc83bc924bbd"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-common.ts",
+      "bytes": 7575,
+      "sha256": "10d48fc420a1d8985aacda64e2e385af78a90ef04ab2d78c195ee05e8514cdc4"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-contract.ts",
+      "bytes": 54622,
+      "sha256": "42c9534dbf8fb9e91b3d4d175caee9c900eaaf523ed6876eafec5bf2fdd66f57"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-execution.ts",
+      "bytes": 26724,
+      "sha256": "220596290111cc007ed2583b6e81b6054c1d7489130ffd95a26341e1746e1b6f"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-identity.ts",
+      "bytes": 12140,
+      "sha256": "21fb4593e0d0b164d938fa8d59e310f3a575431b3f434a3e70da5d02ddc531c3"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-import.ts",
+      "bytes": 7491,
+      "sha256": "63d2da8ed4281166174b159e9a54eee24caae7f145799e59f3487747a777942c"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-limiter.ts",
+      "bytes": 1596,
+      "sha256": "3de75a3cb07eb7f631ba45407cfd757ffff0212b9e9705add6fde96dc2d38d81"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-notices.ts",
+      "bytes": 7121,
+      "sha256": "2ee2352c4e673a0f6b5828d2db3f99500ba9b3f378ff505008685498cc182f53"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-recovery.ts",
+      "bytes": 3316,
+      "sha256": "e2d6bd6e639dd146147ccec3e25da069eae6d0bbc1458fc75151ca4e7cca954a"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-retention.ts",
+      "bytes": 2662,
+      "sha256": "73191c66587cd4be169c5b37d180030336989bfce54190d8a9c06c2a13234932"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-store.spec.ts",
+      "bytes": 1377,
+      "sha256": "0cc883f72a19a0b56190917bdbfd38db345efcaaff6516476d24e6484db0fc15"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc-store.ts",
+      "bytes": 2138,
+      "sha256": "512b18b2f34e22a44adab8a9148722ecfe0466e567c081a6da855374bc3a5a18"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc.controllers.ts",
+      "bytes": 8857,
+      "sha256": "aabeb5d2a69a194d7b867b89c9cc446f414d751323d3050caa0f73d1061a24e6"
+    },
+    {
+      "path": "apps/server/src/modules/nfc/nfc.module.ts",
+      "bytes": 745,
+      "sha256": "da872c056166e2b97edcb5ed97fca293f799a6c184c5cb08c1003b5916823f91"
+    },
+    {
+      "path": "apps/server/src/modules/workspace/review-url.ts",
+      "bytes": 4585,
+      "sha256": "42c4369a76132dd24e98d03a78a653c5861c598d3f635a86c520a91cdd5d1c1c"
+    },
+    {
+      "path": "apps/server/src/modules/workspace/workspace.controller.ts",
+      "bytes": 1595,
+      "sha256": "b2dd5549fd1a5bf6bfd3b274c0097a36e544dcdfc9b90d8ce7f70a6eb40eb6a3"
+    },
+    {
+      "path": "apps/server/src/modules/workspace/workspace.dto.ts",
+      "bytes": 1217,
+      "sha256": "0ce1ef01b78b73759c921a64b28c11f10e335c202d47328c4fed249b6841380e"
+    },
+    {
+      "path": "apps/server/src/modules/workspace/workspace.module.ts",
+      "bytes": 360,
+      "sha256": "eba1f3e3c3236d65db25f0db636b5cdaafbb3d2831ce8c60e1a00612353b67d5"
+    },
+    {
+      "path": "apps/server/src/modules/workspace/workspace.service.ts",
+      "bytes": 8824,
+      "sha256": "00d6c38d849d76b7672010f7440314078fa256a4e0d312e633aa783137c22839"
+    },
+    {
+      "path": "apps/server/test/app.e2e-spec.ts",
+      "bytes": 1111,
+      "sha256": "d410092b0df130b119a309834715226784bf93fc09b793f68c994c4855384f24"
+    },
+    {
+      "path": "apps/server/test/typescript-transform.ts",
+      "bytes": 780,
+      "sha256": "4cc1c2747f0be9407d8bf87408b82cc65fbb23a82c911a714753730e1e44e4ac"
+    },
+    {
+      "path": "apps/server/tsconfig.build.json",
+      "bytes": 178,
+      "sha256": "3519b1e448fa354a5600e24882e4d1c5c6583bff35a875fb001de483ec8e55dd"
+    },
+    {
+      "path": "apps/server/tsconfig.json",
+      "bytes": 624,
+      "sha256": "de82d21d7fcafed33ec1b3d9dc81501571168358e718f930f56d824ade5c125f"
+    },
+    {
+      "path": "apps/server/vitest.config.e2e.ts",
+      "bytes": 475,
+      "sha256": "af24972fdcd5eb2258191d77b2ff5b155113d67613da6bc5ce30b4d4b1c0ce79"
+    },
+    {
+      "path": "apps/server/vitest.config.ts",
+      "bytes": 591,
+      "sha256": "73bda781930258f99492d13f785a5087a290f881fe365ef8ae7559203cd24477"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1156,
+      "sha256": "3508b92f3fc516e1e70811553a6b97c28c80e806fd2227498cff5d2b57d49da7"
+    },
+    {
+      "path": "packages/shared/package.json",
+      "bytes": 311,
+      "sha256": "c1e7f489d4731b53ab0c2ec6757caec71a42c3be2af31f5e744355bb0e09729e"
+    },
+    {
+      "path": "packages/shared/src/index.ts",
+      "bytes": 2420,
+      "sha256": "8aa5566139d2d357290d6e4795df3901acdd1a0fdd69d482a3850757aa96eb7f"
+    },
+    {
+      "path": "packages/shared/tsconfig.json",
+      "bytes": 307,
+      "sha256": "3d588980c64746ee7847de809d8dd74fba3b7d26ea6c475be76270cb846c4b62"
+    },
+    {
+      "path": "plan/Agnes文案生成-实施方案.md",
+      "bytes": 4239,
+      "sha256": "75763f465340d15192fe768c7082e694e8de20e62a4c54df2f1b5962ee4a4c3b"
+    },
+    {
+      "path": "plan/Agnes文案生成-验收记录.md",
+      "bytes": 4869,
+      "sha256": "1dd337786ff8366b5cb8fb8082433d2a40c07b0a8ac37423fe1989e78c667970"
+    },
+    {
+      "path": "plan/DESIGN.md",
+      "bytes": 11366,
+      "sha256": "d7009ed45cd45aa6026180e483e79ff337fddd18ee41f90b630898b7b8122a34"
+    },
+    {
+      "path": "plan/NFC Link Android 上架进度.md",
+      "bytes": 2790,
+      "sha256": "e8b0b980deecfc950b40e8fdd2bac352cb988342a706daa637727520beb375bd"
+    },
+    {
+      "path": "plan/NFC Link 隐私政策.md",
+      "bytes": 3727,
+      "sha256": "0f28681fcd0af2af6e8a60cd0598dd5b0d31a5361c611fbaa5bb2123d038b114"
+    },
+    {
+      "path": "plan/NFC与二维码便捷评价系统-开发计划.md",
+      "bytes": 37713,
+      "sha256": "6b7fdf7c9fd1b0febff8d0f9032b1bcf0eb69cd812894d6f5753cd719be487e9"
+    },
+    {
+      "path": "plan/PRODUCT.md",
+      "bytes": 2187,
+      "sha256": "0cf8c599077c312b7f4ffb62518ad9bb66762ce9df9aad84245197b789d8d939"
+    },
+    {
+      "path": "plan/SemiDesign迁移与Android远程NFC写卡-详细开发方案.md",
+      "bytes": 30441,
+      "sha256": "eda6167e4adb05ca24b1badf881e930ede08045de2cacc660afd44b072083197"
+    },
+    {
+      "path": "plan/deployment/nginx.conf",
+      "bytes": 59255,
+      "sha256": "3769d67101488b19f9ac55602d4842ce25fe8dd22c9ab2c9e525050425eb7ba1"
+    },
+    {
+      "path": "plan/design-tokens.json",
+      "bytes": 10182,
+      "sha256": "66d7297d88c37dfb04ef5f01b13511b15fec206870d4fc0719619d72702204f6"
+    },
+    {
+      "path": "plan/references/NFC_Remote_Writer_Android_Product_Implementation_Plan.md",
+      "bytes": 36073,
+      "sha256": "18c3aad9129d80b296522dece907fffed4eec24fd2e0b8bc42795676d295b2c3"
+    },
+    {
+      "path": "plan/stage-a/contract-cases.json",
+      "bytes": 11304,
+      "sha256": "99d7c518023fed5f3c25b813903b1fa00cb16a16426dd90166336eba39b2d363"
+    },
+    {
+      "path": "plan/stage-a/ndef-uri-cases.json",
+      "bytes": 1364,
+      "sha256": "aeb1fe37da2c4d5bf9feb3b1ffafb1cd8a16f141226e4fe8534b97e3a816caa1"
+    },
+    {
+      "path": "plan/stage-a/nfc-openapi.json",
+      "bytes": 112676,
+      "sha256": "8721ee173b127b33033ff146825de3c8143619a1311d8ac3a714f6ea8d746014"
+    },
+    {
+      "path": "plan/stage-a/nfc-state-model.json",
+      "bytes": 2486,
+      "sha256": "1bf33544719191a4dac55b579cc510c59c51805ede7e74396831c82ba271d24a"
+    },
+    {
+      "path": "plan/stage-a/verification.json",
+      "bytes": 535,
+      "sha256": "398a65348b7143d8a897d8b5a3dae394e9abc72735466748ca5411db16de1a75"
+    },
+    {
+      "path": "plan/stage-a/任务状态与通信协议.md",
+      "bytes": 13257,
+      "sha256": "cb546df22bf2a17d1750b1e68fb15484901dec6b9d422e6c71f022e50faefff5"
+    },
+    {
+      "path": "plan/stage-a/硬件登记与阶段B检查表.md",
+      "bytes": 4173,
+      "sha256": "228031190821ca5489dd1f11720918c0fc85c0c31a19f14a341d13bba500517a"
+    },
+    {
+      "path": "plan/stage-a/阶段A-范围与接口基线.md",
+      "bytes": 8985,
+      "sha256": "14791d7a15547a0bbe6e0a425d290dac2b4082de0ee5db2e9c6f846bb54904db"
+    },
+    {
+      "path": "plan/stage-a/阶段A-设计核对与交付记录.md",
+      "bytes": 3375,
+      "sha256": "3d3df279022fa51e683ecea32f43a2ecff7d2e87d9d3c2b19639aacefcd66dfb"
+    },
+    {
+      "path": "plan/后台登录与二维码-实施方案.md",
+      "bytes": 3561,
+      "sha256": "1fde4f20618748eaeeda5a2695b9433aa92d7c821eda116b2f2c915b21bcd9a1"
+    },
+    {
+      "path": "plan/后台登录与二维码-验收记录.md",
+      "bytes": 11378,
+      "sha256": "0ced402f22a15690a298f670721e5c7a61fd67dd1e9b33a6ad0b1a155a4dc203"
+    },
+    {
+      "path": "plan/后端基础能力-编译与运行验收.md",
+      "bytes": 6687,
+      "sha256": "653275f8d5f6e0ebc198a73cbfcc399d8092ab9c67abda06cf34103c43e33503"
+    },
+    {
+      "path": "plan/工程基建-运行规范与验收记录.md",
+      "bytes": 7759,
+      "sha256": "003c7930e161a8124de4d1df778a4e9db7874ade1d821caca6976bddf60e5ba8"
+    },
+    {
+      "path": "plan/扫码评价跳转与Windows更新包验收记录.md",
+      "bytes": 2156,
+      "sha256": "c51cbaca52c72c78b13c7831bd224a0a83e66c359c138b3e8d5547be49cb2240"
+    },
+    {
+      "path": "plan/数据库与后台登录权限-验收记录.md",
+      "bytes": 8014,
+      "sha256": "cf5e407049bff556fbefdf1d97d7fba9be624f0e339c13bef0c94b40a63d267a"
+    },
+    {
+      "path": "plan/数据库与登录权限-实施方案.md",
+      "bytes": 2483,
+      "sha256": "b4f503c7700f365cb19951170ad0dea9e29a9d35457590c339c1a94b6915984b"
+    },
+    {
+      "path": "plan/数据库启动自动初始化-验收记录.md",
+      "bytes": 1069,
+      "sha256": "e971729e44597ab0a2af8d504be2cde28cf47cc20c2481e54c59e02b79cb6bdc"
+    },
+    {
+      "path": "plan/美团和大众点评-评价发布流程与验收方案.md",
+      "bytes": 33502,
+      "sha256": "ce6e646b56c7ecc1d51fb995c107541fe4616c6d09467cbb0fdd0e4a9d549f56"
+    },
+    {
+      "path": "plan/阶段B-Android核心实施与验收记录.md",
+      "bytes": 7819,
+      "sha256": "f287858db5d8b6e72d047c588926048e326b8ba76d14e1e864001d529304c11b"
+    },
+    {
+      "path": "plan/阶段C-前端迁移与安卓UI验收记录.md",
+      "bytes": 5765,
+      "sha256": "a981b76cdad09529b4c6559fcfec400354e5e9ea74526df40ca2de731bba2473"
+    },
+    {
+      "path": "plan/阶段D-NFC服务端实施与验收记录.md",
+      "bytes": 8456,
+      "sha256": "5901170190b8d9cb52f72585b298587e58415380da622f24ef46dde84473076a"
+    },
+    {
+      "path": "plan/阶段E-Android联网与恢复实施记录.md",
+      "bytes": 6622,
+      "sha256": "ae502157932ed62dc179be4800e8f14ca9704d2ebf7aa5fc3bc6d610984594cb"
+    },
+    {
+      "path": "plan/阶段F-NFC商家后台实施与验收记录.md",
+      "bytes": 2579,
+      "sha256": "b8bd2fca625abd251a9c204fb2d6f9374b16e8f4cf388d61ccf9e0659c771907"
+    },
+    {
+      "path": "plan/阶段G-NFC交付与验收记录.md",
+      "bytes": 6221,
+      "sha256": "652a585d7a233340c246e271b5189e89601d359e3232f41dfeb3a4d98af995c7"
+    },
+    {
+      "path": "scripts/backup-database.mjs",
+      "bytes": 1800,
+      "sha256": "27cc6f3d00b30255f10a8a1940a9a32adb27fe02982d462119d28603df6bdbcb"
+    },
+    {
+      "path": "scripts/build-android.ps1",
+      "bytes": 1662,
+      "sha256": "e7fde99cb3693d6239b87c806ef5bb09aac0a1494aabe450de23f2139d6c3f0e"
+    },
+    {
+      "path": "scripts/build-server.mjs",
+      "bytes": 1352,
+      "sha256": "4bce2f0c0c234a9963db73189d560ef2196b1ace59666479bad47335a04d6484"
+    },
+    {
+      "path": "scripts/check-android-ime.py",
+      "bytes": 1668,
+      "sha256": "a0c534b1eacf1f046221607c4d6e8b2ff674581367d515417cea591401a8a481"
+    },
+    {
+      "path": "scripts/environment.mjs",
+      "bytes": 517,
+      "sha256": "17cd79343d9098c83bf3566886548ed8a7d58f247c456c342d8a24ccc9db7996"
+    },
+    {
+      "path": "scripts/generate-nfc-contract.py",
+      "bytes": 1338,
+      "sha256": "34761842c7560265fb0c9aaab226e6820119909d8368e32e864cf118ae395996"
+    },
+    {
+      "path": "scripts/migrate-nfc-local.mjs",
+      "bytes": 4484,
+      "sha256": "446ea80460ca3ad3bc0e7ca23b9abdc414358247b6693648cf718d0032a42d2f"
+    },
+    {
+      "path": "scripts/nfc-e-control.mjs",
+      "bytes": 630,
+      "sha256": "8718069cef81f44473d0ff9752825ba686d9b4c2e77c6c73ab638153414c10e0"
+    },
+    {
+      "path": "scripts/nfc-e-phone.py",
+      "bytes": 2795,
+      "sha256": "f9c89958ec6a5c6a64798d16c6216eb9eb07b193e1e330feb46c85ba5a4f80d7"
+    },
+    {
+      "path": "scripts/package-release.mjs",
+      "bytes": 6961,
+      "sha256": "abc258cd3e871e2ee5dd920fca54c1c99a344e8d9fe0487341a99dbb187269ac"
+    },
+    {
+      "path": "scripts/prepare-android.ps1",
+      "bytes": 3316,
+      "sha256": "3017aa147301ef57173e9e7d15538bb5f8ad418630984a1ba22ccd751b884f6f"
+    },
+    {
+      "path": "scripts/preview-admin.mjs",
+      "bytes": 4052,
+      "sha256": "d7ee982c030fed626b954fe250a8cbf001a1ff2a5a4efa63d4fb6247b3a9b218"
+    },
+    {
+      "path": "scripts/project.mjs",
+      "bytes": 1804,
+      "sha256": "aa24ee4614baa7ab32d3f8fc623329e35ac20a292631f861f6bf9ab873e70a50"
+    },
+    {
+      "path": "scripts/seed-admin.mjs",
+      "bytes": 1365,
+      "sha256": "29bdc936546d67f6c7a5f0d8d572a0c9c30e5db74b3c6d37a47ded5bfaab05f7"
+    },
+    {
+      "path": "scripts/start-server.mjs",
+      "bytes": 971,
+      "sha256": "3f2ca7df122bf195223c887059de1b0c9e67c92e3dc25fe625374e3ce4138b46"
+    },
+    {
+      "path": "scripts/validate-nfc-contract.py",
+      "bytes": 6225,
+      "sha256": "e13479ff87031aea1baa237442575aca8d3ef0ebdfac1ecf1194b925c763cbed"
+    },
+    {
+      "path": "scripts/windows-deploy/.env.example",
+      "bytes": 1005,
+      "sha256": "f89dfbc56acd3de731050c8b5080e3912d869bf43ba0fd8693d5ada34645fe58"
+    },
+    {
+      "path": "scripts/windows-deploy/README.txt",
+      "bytes": 4002,
+      "sha256": "e91819eb605c85841d7765e3b24a344d915c49e77ccb28957fed7fa81b3e1989"
+    },
+    {
+      "path": "scripts/windows-deploy/check-env.bat",
+      "bytes": 496,
+      "sha256": "218868679808f8e6a98b126202119571adde0d994f728b38024b09fe6addb6a0"
+    },
+    {
+      "path": "scripts/windows-deploy/deploy.ps1",
+      "bytes": 23196,
+      "sha256": "12885b7e90a6c18cde9611174c6904f8b1a4a4720a961fba4f85c5e15beabb3a"
+    },
+    {
+      "path": "scripts/windows-deploy/install-autostart.bat",
+      "bytes": 504,
+      "sha256": "97d812c01cf1c6189bdb7348bd48a71b8246d4a22009b9b2ddc816a9ab2e5d48"
+    },
+    {
+      "path": "scripts/windows-deploy/seed-admin.mjs",
+      "bytes": 2130,
+      "sha256": "5cf6aab56826ab64dbb8b2f2f2182fcc013dc2d7ffd001c2d4456cb590b4a068"
+    },
+    {
+      "path": "scripts/windows-deploy/start.bat",
+      "bytes": 492,
+      "sha256": "41068fdbc9bbb9a741a2ac0d0bfaf19f31a98ce0eb622a503fe800c6574a0f18"
+    },
+    {
+      "path": "scripts/windows-deploy/status.bat",
+      "bytes": 493,
+      "sha256": "b887b4e7e11fbbbec60cc8af36ed3c490d30c2c70402426edf94b2aa4bc53821"
+    },
+    {
+      "path": "scripts/windows-deploy/stop.bat",
+      "bytes": 491,
+      "sha256": "37bffccfd81a2bfa013d7ef127b963dfc635ecc55f0f1be718f9976870866185"
+    },
+    {
+      "path": "scripts/windows-deploy/uninstall-autostart.bat",
+      "bytes": 506,
+      "sha256": "3a377a9820adb48c2140c50acda8c00d0f30cb0c031ed36c670d7a455d692975"
+    },
+    {
+      "path": "scripts/windows-deploy/update.bat",
+      "bytes": 493,
+      "sha256": "e082698ffc99b200b6370e52457d60d4d9de65f6e5aa54a9585d8e621ca31ed9"
+    },
+    {
+      "path": "test/engineering/preview.test.mjs",
+      "bytes": 2525,
+      "sha256": "4d489947a0aae0f046398945115d9e085b8429cf80bc8617793d3603d43d0880"
+    },
+    {
+      "path": "test/engineering/runtime-smoke.mjs",
+      "bytes": 3042,
+      "sha256": "13ce8820a5550109b2b5b6b378a07f74c79777686832893d7f6986940f79ec01"
+    },
+    {
+      "path": "test/fixtures/nfc-import/entity.xlsx",
+      "bytes": 858,
+      "sha256": "b338bf0f4b19e4c05bc732c816a48f59acb6d35617c4126176ffeb2794491bae"
+    },
+    {
+      "path": "test/fixtures/nfc-import/external.xlsx",
+      "bytes": 844,
+      "sha256": "a54028f109c9470ec39f9bb11338237f9c07c3d9557312353b99f65ba749970b"
+    },
+    {
+      "path": "test/fixtures/nfc-import/formula.xlsx",
+      "bytes": 835,
+      "sha256": "d3fb4ce9009e4d79dabd983a8397c224759eef2f63c5f1b3ef19ab5c422c5e83"
+    },
+    {
+      "path": "test/fixtures/nfc-import/malformed.xlsx",
+      "bytes": 829,
+      "sha256": "4408824326090f710d5244cc1e0cb6d3addbde033f99c0017fc882d4f185226f"
+    },
+    {
+      "path": "test/fixtures/nfc-import/query.xlsx",
+      "bytes": 844,
+      "sha256": "a6b3fb1cb5bd90c69043430abb319eceace56f9fc64490b7bc4e13b0f3dd3a46"
+    },
+    {
+      "path": "test/fixtures/nfc-import/valid.xlsx",
+      "bytes": 828,
+      "sha256": "64e59329cee619d30707700f73068c5caf730aa1c8cd87efbf8275caac02d687"
+    },
+    {
+      "path": "test/fixtures/nfc-import/zip-limit.xlsx",
+      "bytes": 22340,
+      "sha256": "1c63ef0ef9397a21848317c888e2e54e99ac5cee7e3f0902201e2428fc399a71"
+    },
+    {
+      "path": "test/fixtures/preview/app.js",
+      "bytes": 45,
+      "sha256": "92390c20037cbd70f4904e0fe997816a7d1b4d39d3beebbbee21998cca6f6c74"
+    },
+    {
+      "path": "test/fixtures/preview/index.html",
+      "bytes": 128,
+      "sha256": "6961698a187ced04f79ce4b33ad5b16f784758ed10d280ba75bd01e242b6f4ad"
+    },
+    {
+      "path": "test/integration/agnes-live.mjs",
+      "bytes": 1639,
+      "sha256": "8732caa56c3004230eb04ff8a069d8c9c4d4e8c938b0bf694b18132d065fbe62"
+    },
+    {
+      "path": "test/integration/backend-runtime.mjs",
+      "bytes": 4132,
+      "sha256": "8ec8741aaf784b8e34aef06b8d3d303c15277e81d701004fda101ae6996649fd"
+    },
+    {
+      "path": "test/integration/backend.e2e-spec.ts",
+      "bytes": 4772,
+      "sha256": "bc585f07edaf6121d96a4bd6dec8b1e62b8c2d541ea7290b6b0a5b46a530e3d4"
+    },
+    {
+      "path": "test/integration/business-cases.mjs",
+      "bytes": 8631,
+      "sha256": "16d9364b829cc4d44b04127ceb3030d28284dc74a8c208b72741691084edde99"
+    },
+    {
+      "path": "test/integration/business-fixture.mjs",
+      "bytes": 4949,
+      "sha256": "96562a1fa4d1bf95efff82dcb416d87cdac6c6abc7f95c59829a56d07e5d4d22"
+    },
+    {
+      "path": "test/integration/db-auth-acceptance.mjs",
+      "bytes": 4548,
+      "sha256": "7dc2416c5088091dcd506f7ae65c3b43ee5e7a7800aa0179fb44a2af381c1416"
+    },
+    {
+      "path": "test/integration/generation-acceptance.mjs",
+      "bytes": 11770,
+      "sha256": "a55ef135868dfe1b1f3452c316d5886fa6a6bb9cb2243eb12fcf3001bdf3986a"
+    },
+    {
+      "path": "test/integration/nfc-acceptance.mjs",
+      "bytes": 48971,
+      "sha256": "3663056649dfaa89de0dc11398f8d4b9cee6300dc22cc7410d8fcd4218f98930"
+    },
+    {
+      "path": "test/integration/nfc-phone-lab.mjs",
+      "bytes": 10191,
+      "sha256": "d531a32947705b13abc5ae22fde6165aff35ecee88c2a257986f3ea84f9847bc"
+    },
+    {
+      "path": "test/integration/qr-api-cases.mjs",
+      "bytes": 12103,
+      "sha256": "937c1e5aa4c02433fab622051e1441ecf5af779cd1fa538856faca23d40883be"
+    },
+    {
+      "path": "test/integration/stage-g-phone-lab.mjs",
+      "bytes": 1700,
+      "sha256": "d22b87b28cc105f31ddbf8a729362db6bcaf6e2033b0ddea28a534d89ae78988"
+    },
+    {
+      "path": "test/integration/stage-g-windows-package.mjs",
+      "bytes": 7369,
+      "sha256": "a6612830bae3eac679a218ce721bcdb5e2e0d88c0c7aa7c445faa011d1bd6bac"
+    },
+    {
+      "path": "test/manual/android_proxy_state.py",
+      "bytes": 936,
+      "sha256": "940c03629f59c3d8c3b78b6b030f54f94c73c7e5903a01075344c6f085d41471"
+    },
+    {
+      "path": "test/manual/capture-dianping-scores-addon.py",
+      "bytes": 8074,
+      "sha256": "d7594b0ae541fc5940031cc7d7681b48d9c4e0a52ca6754c695fbcd251beb82f"
+    },
+    {
+      "path": "test/manual/capture-dianping-scores.py",
+      "bytes": 6945,
+      "sha256": "b105d4028bf1391cc9db29b69e0722a59e43233d53ba2e53a8dd69fc5eb6bdfe"
+    },
+    {
+      "path": "test/manual/capture-score-analytics-only.py",
+      "bytes": 4002,
+      "sha256": "04e51d972238697c4105670dd3368b65f768b0cb7d598326d32cd2fb3d9280f0"
+    },
+    {
+      "path": "test/manual/check-mumu-review-loader.py",
+      "bytes": 4514,
+      "sha256": "773c2444156a83d210df89bc7414e55cdbdb519111821cea85d43937a245e91a"
+    },
+    {
+      "path": "test/manual/diagnose-mumu-mapi-runtime.py",
+      "bytes": 7690,
+      "sha256": "6b9bf019eb008e88f717e905b547f99e0d1e284f66826575549302416b1184d3"
+    },
+    {
+      "path": "test/manual/frida-mapi-client.py",
+      "bytes": 1837,
+      "sha256": "c1d5f3fa82000ef069d34237d3c68bc07738878c9d594530460811c96b165eba"
+    },
+    {
+      "path": "test/manual/frida-mapi-observe.js",
+      "bytes": 6692,
+      "sha256": "eca82b9ed7a79753c02b5821f64e8554651894facbd418b377344fc1dbacc676"
+    },
+    {
+      "path": "test/manual/inspect-mumu-draft-storage.py",
+      "bytes": 6444,
+      "sha256": "d4fb0d5dc3bd1d9672bd2ccbc9745141b78f096f0aa10ff0afc4f2f739309991"
+    },
+    {
+      "path": "test/manual/nova9-source-retest.py",
+      "bytes": 4268,
+      "sha256": "207778031797afc156ae6863968f32ec85bcf9950ad38df28822d3b9f54ed8f4"
+    },
+    {
+      "path": "test/manual/probe-scored-draft-model.py",
+      "bytes": 6328,
+      "sha256": "03507155ecafb8d8d371f23d5ff1246f1bcf656f2862948900280c29d22c9bd9"
+    },
+    {
+      "path": "test/manual/start-dianping-emulator-api33.ps1",
+      "bytes": 823,
+      "sha256": "3bca27679f1d792f67e544369e6a351ad398fb32d538ce7c45cdf8af734cd5c6"
+    },
+    {
+      "path": "test/manual/start-dianping-emulator-arm64.ps1",
+      "bytes": 865,
+      "sha256": "be50b4a410eea6513c6987be7728531cba32cf515d1a0516d407e5e8de47f39c"
+    },
+    {
+      "path": "test/manual/start-dianping-emulator-play30.ps1",
+      "bytes": 818,
+      "sha256": "8b2813f717cb6921946222c3b4792041e6126bf179ee6531e9cbf6b088cb6641"
+    },
+    {
+      "path": "test/manual/start-dianping-emulator.ps1",
+      "bytes": 811,
+      "sha256": "7a8f387bbc430c45eab82b2b0e7b710b9b7ac9fdfc110f3831a89046c528be38"
+    },
+    {
+      "path": "test/manual/verify-dianping-emulator-stability.py",
+      "bytes": 2470,
+      "sha256": "6d3e1ac1b72ab7f6abac115613008d574c69f5c3ec4da92e2139b2606b7062b0"
+    },
+    {
+      "path": "test/server/database-fixture.ts",
+      "bytes": 183,
+      "sha256": "1426b9d048da8e1baaa414b0cb3cf8ebc0396c21d6ba3a7ce1de8d0b68a66167"
+    },
+    {
+      "path": "test/server/setup-env.ts",
+      "bytes": 470,
+      "sha256": "0a9840631bc44110b4204ff9ef0cff8fc6c3ffaa66f28dbc613bcb61380753a8"
+    },
+    {
+      "path": "test/ui/generation-workflow.py",
+      "bytes": 2171,
+      "sha256": "eb8b869febd1e126b4b6661c8bee9ea5d54a3333eb17d603a00922259c479f87"
+    },
+    {
+      "path": "test/ui/nfc-phone-browser.py",
+      "bytes": 4140,
+      "sha256": "31c02e4290974c3504a2ecfe721532aab45e69e74563a78458e42ff844ea346e"
+    },
+    {
+      "path": "test/ui/public-review-handoff.py",
+      "bytes": 8896,
+      "sha256": "071b43d84311b9969c214c0ff9a02ac4aeaab17d754217841e6864fe67137df7"
+    },
+    {
+      "path": "test/ui/run-ui-qr.mjs",
+      "bytes": 4410,
+      "sha256": "87d76a0f9ece863313005eab810d67297b93cb14b9d3d9cc30b281f5866a7068"
+    },
+    {
+      "path": "test/ui/stage-c-artifact-check.mjs",
+      "bytes": 1908,
+      "sha256": "0750e05d5f95276dcb64debde629ccdabdefb2de1fd6036c6bd78b6adc2bf409"
+    },
+    {
+      "path": "test/ui/stage-g-android-upgrade.py",
+      "bytes": 2692,
+      "sha256": "cb40b52da7f10675dff07403c2f42e6a9cfd584aadbe2dc19c8c4bd852f7c61a"
+    },
+    {
+      "path": "test/ui/ui-evidence.py",
+      "bytes": 2586,
+      "sha256": "6ea3db8d6053542a19a0f25cc046e93c856640c95c0800a3c9db4f2b3f0b4bbf"
+    },
+    {
+      "path": "test/ui/ui-workflow-semi.py",
+      "bytes": 26539,
+      "sha256": "53d1c0b19ab34b655cccfb7b6038a6a2281e606fb239c9ab0ce2ffbfa02c540f"
+    },
+    {
+      "path": "test/ui/ui-workflow.py",
+      "bytes": 12651,
+      "sha256": "7d8040fa635163b8fd1c22e2c546d8b46d4c2591df9516e676c67d06bdb8175c"
+    },
+    {
+      "path": "test/unit/agnes.spec.ts",
+      "bytes": 4067,
+      "sha256": "86a2de6226e2f2bffd7969c55c78ba51bcc8a5a80286715f27e99f1156b99792"
+    },
+    {
+      "path": "test/unit/auth-rate.spec.ts",
+      "bytes": 1154,
+      "sha256": "e42d2521fde63a35171c048e25c7ecb9c0457f544b6b0bc18b15f82bc101ff35"
+    },
+    {
+      "path": "test/unit/config.spec.ts",
+      "bytes": 2657,
+      "sha256": "d3f4d812e7fc101f2ff9364defaffde62ae70b03b48466fdfee349cc2973ca65"
+    },
+    {
+      "path": "test/unit/review-url.spec.ts",
+      "bytes": 3083,
+      "sha256": "299e4c39c71491216c92ad7900dd24c5ed291ba26e41a9bb83343fb91e28eaf5"
+    }
+  ]
+}

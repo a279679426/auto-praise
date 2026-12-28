@@ -1,0 +1,4175 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Auto Praise NFC Writer API",
+    "version": "1.0.0-draft.1",
+    "description": "阶段A设计契约；非已实现服务。默认API_PREFIX=/api，HTTPS/WSS生产使用。"
+  },
+  "servers": [
+    {
+      "url": "https://nfc.example.invalid",
+      "description": "保留域名示例，不是可用部署地址"
+    }
+  ],
+  "paths": {
+    "/api/admin/nfc/detections": {
+      "get": {
+        "operationId": "listStandaloneDetections",
+        "summary": "分页查看商家的独立检测记录",
+        "security": [{ "AdminBearer": [] }],
+        "parameters": [
+          { "name": "merchantId", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100 } }
+        ],
+        "responses": {
+          "200": { "description": "检测记录分页，包含 items、total、page 和 pageSize" },
+          "default": { "description": "统一错误", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
+    "/api/admin/nfc/tasks/{taskId}/recovery-options": {
+      "get": {
+        "operationId": "listRecoveryOptions",
+        "summary": "查看待核对任务的原卡读回证据",
+        "security": [{ "AdminBearer": [] }],
+        "parameters": [{ "name": "taskId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "证据列表，字段为 id、observedAt、readbackUrl、matches" },
+          "default": { "description": "统一错误", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
+    "/api/nfc-terminal/pairing-sessions": {
+      "post": {
+        "operationId": "startPairing",
+        "summary": "申请配对会话",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairSession"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairStart"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/pairings/confirm": {
+      "post": {
+        "operationId": "confirmPairing",
+        "summary": "管理员确认配对",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairConfirm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/pairing-sessions/complete": {
+      "post": {
+        "operationId": "completePairing",
+        "summary": "手机完成配对",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Binding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairComplete"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/credentials/rotate": {
+      "post": {
+        "operationId": "rotateCredential",
+        "summary": "轮换终端凭证",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [
+          {
+            "TerminalBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Binding"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rotate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/terminals": {
+      "get": {
+        "operationId": "listTerminals",
+        "summary": "终端列表",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "merchantId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/admin/nfc/terminals/{terminalId}/revoke": {
+      "post": {
+        "operationId": "revokeTerminal",
+        "summary": "撤销终端",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Terminal"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "terminalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/tasks": {
+      "get": {
+        "operationId": "listTasks",
+        "summary": "写卡任务列表",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "merchantId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          },
+          {
+            "name": "terminalId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "batchId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/TaskStatus"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createTask",
+        "summary": "创建单条写卡任务",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/tasks/{taskId}": {
+      "get": {
+        "operationId": "getTask",
+        "summary": "任务详情",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/admin/nfc/tasks/{taskId}/cancel": {
+      "post": {
+        "operationId": "cancelTask",
+        "summary": "取消请求",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/tasks/{taskId}/retry": {
+      "post": {
+        "operationId": "retryTask",
+        "summary": "安全重试任务",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/tasks/{taskId}/resolve": {
+      "post": {
+        "operationId": "resolveTask",
+        "summary": "管理员只读核对或隔离",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolution"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/batches": {
+      "get": {
+        "operationId": "listBatches",
+        "summary": "批次列表",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "merchantId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          },
+          {
+            "name": "terminalId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "confirmBatch",
+        "summary": "确认有效导入并创建批次",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchConfirm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/batches/{batchId}": {
+      "get": {
+        "operationId": "getBatch",
+        "summary": "批次详情",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/admin/nfc/batches/validate": {
+      "post": {
+        "operationId": "validateBatch",
+        "summary": "批量导入预检",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportPreview"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "CSV或XLSX；<=2MiB，<=1000行，解压<=20MiB"
+                  },
+                  "metadata": {
+                    "$ref": "#/components/schemas/ImportMetadata"
+                  }
+                },
+                "required": [
+                  "file",
+                  "metadata"
+                ],
+                "additionalProperties": false
+              },
+              "encoding": {
+                "metadata": {
+                  "contentType": "application/json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/batches/{batchId}/pause": {
+      "post": {
+        "operationId": "pauseBatch",
+        "summary": "暂停后续任务",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/batches/{batchId}/resume": {
+      "post": {
+        "operationId": "resumeBatch",
+        "summary": "恢复批次",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/detections": {
+      "post": {
+        "operationId": "uploadDetection",
+        "summary": "上传独立只读检测",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [
+          {
+            "TerminalBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Detection"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetectionReport"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/heartbeat": {
+      "post": {
+        "operationId": "heartbeat",
+        "summary": "终端心跳",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [
+          {
+            "TerminalBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Heartbeat"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/tasks/claim": {
+      "post": {
+        "operationId": "claimTask",
+        "summary": "领取但不授权写入",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [
+          {
+            "TerminalBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Claim"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/attempts/{attemptId}/authorize-write": {
+      "post": {
+        "operationId": "authorizeWrite",
+        "summary": "读前检查后申请短时写入许可",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [
+          {
+            "TerminalBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WritePermit"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorizeWrite"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/attempts/{attemptId}/events": {
+      "post": {
+        "operationId": "uploadEvents",
+        "summary": "幂等顺序上传事件",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [
+          {
+            "TerminalBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventAck"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventBatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/sync": {
+      "get": {
+        "operationId": "syncTerminal",
+        "summary": "重连同步权威状态",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [
+          {
+            "TerminalBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sync"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/nfc-terminal/app-version": {
+      "get": {
+        "operationId": "getAppVersion",
+        "summary": "查询可用正式版本",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "terminal"
+        ],
+        "security": [
+          {
+            "TerminalBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/nfc/terminals/{terminalId}": {
+      "get": {
+        "operationId": "getTerminal",
+        "summary": "终端详情与实际能力",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Terminal"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "terminalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/admin/nfc/tasks/{taskId}/evidence": {
+      "get": {
+        "operationId": "getTaskEvidence",
+        "summary": "受权限控制的尝试与事件记录",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskEvidence"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ]
+      }
+    },
+    "/api/admin/nfc/batches/{batchId}/cancel": {
+      "post": {
+        "operationId": "cancelBatch",
+        "summary": "取消尚未开始任务，活动尝试只请求取消",
+        "description": "设计契约，尚未实现。归属、状态和幂等规则见配套协议。",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "AdminBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "统一错误；400/401/403/404/409/413/429/503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonAction"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "AdminBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "TerminalBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "独立随机终端凭证，不复用管理员令牌"
+      }
+    },
+    "schemas": {
+      "TaskStatus": {
+        "type": "string",
+        "enum": [
+          "QUEUED",
+          "ASSIGNED",
+          "RECEIVED",
+          "WAITING_TAG",
+          "PRECHECK",
+          "WRITING",
+          "VERIFYING",
+          "SUCCEEDED",
+          "FAILED",
+          "CANCELLED",
+          "EXPIRED",
+          "UNKNOWN_RESULT"
+        ]
+      },
+      "TerminalPhase": {
+        "type": "string",
+        "enum": [
+          "STOPPED",
+          "IDLE",
+          "READ_ONLY",
+          "WAITING_TAG",
+          "PRECHECK",
+          "WRITING",
+          "VERIFYING",
+          "WAITING_REMOVAL",
+          "PAUSED",
+          "RECONCILING"
+        ]
+      },
+      "WritePolicy": {
+        "type": "string",
+        "enum": [
+          "EMPTY_ONLY",
+          "OVERWRITE"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "null"
+          },
+          "trace_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data",
+          "trace_id"
+        ],
+        "additionalProperties": false
+      },
+      "Ack": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "requestId",
+          "serverTime",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceInfo": {
+        "type": "object",
+        "properties": {
+          "manufacturer": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "osVersion": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "sdkInt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "appVersion": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "nfcSupported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "manufacturer",
+          "model",
+          "osVersion",
+          "sdkInt",
+          "appVersion",
+          "nfcSupported"
+        ],
+        "additionalProperties": false
+      },
+      "PairStart": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "deviceInfo": {
+            "$ref": "#/components/schemas/DeviceInfo"
+          }
+        },
+        "required": [
+          "requestId",
+          "deviceInfo"
+        ],
+        "additionalProperties": false
+      },
+      "PairSession": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "pairCode": {
+            "type": "string",
+            "pattern": "^[0-9]{8}$"
+          },
+          "sessionSecret": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "description": "一次性会话秘密，仅手机保存；禁止写日志或放二维码。"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "sessionId",
+          "pairCode",
+          "sessionSecret",
+          "expiresAt",
+          "serverTime"
+        ],
+        "additionalProperties": false
+      },
+      "PairConfirm": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pairCode": {
+            "type": "string",
+            "pattern": "^[0-9]{8}$"
+          },
+          "merchantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "storeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "terminalName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "requestId",
+          "pairCode",
+          "merchantId",
+          "storeIds",
+          "terminalName"
+        ],
+        "additionalProperties": false
+      },
+      "PairComplete": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sessionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "sessionSecret": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "writeOnly": true
+          },
+          "terminalToken": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "requestId",
+          "sessionId",
+          "sessionSecret",
+          "terminalToken"
+        ],
+        "additionalProperties": false
+      },
+      "Terminal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "merchantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "storeIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/TerminalPhase"
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "nfcEnabled": {
+            "type": "boolean"
+          },
+          "foreground": {
+            "type": "boolean"
+          },
+          "sessionEnabled": {
+            "type": "boolean"
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastHeartbeatAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deviceInfo": {
+            "$ref": "#/components/schemas/DeviceInfo"
+          }
+        },
+        "required": [
+          "id",
+          "merchantId",
+          "storeIds",
+          "name",
+          "phase",
+          "online",
+          "nfcEnabled",
+          "foreground",
+          "sessionEnabled",
+          "revoked",
+          "version",
+          "lastHeartbeatAt",
+          "deviceInfo"
+        ],
+        "additionalProperties": false
+      },
+      "Binding": {
+        "type": "object",
+        "properties": {
+          "terminal": {
+            "$ref": "#/components/schemas/Terminal"
+          },
+          "credentialExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "terminal",
+          "credentialExpiresAt",
+          "serverTime"
+        ],
+        "additionalProperties": false
+      },
+      "Rotate": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "newTerminalToken": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "requestId",
+          "newTerminalToken"
+        ],
+        "additionalProperties": false
+      },
+      "ReasonAction": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "requestId",
+          "expectedVersion",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "EmptyAction": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "requestId",
+          "expectedVersion"
+        ],
+        "additionalProperties": false
+      },
+      "TaskInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "merchantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "storeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "terminalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "entryId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "targetUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^\\s]+$",
+            "maxLength": 2048
+          },
+          "writePolicy": {
+            "$ref": "#/components/schemas/WritePolicy"
+          },
+          "overwriteReason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "requestId",
+          "merchantId",
+          "storeId",
+          "terminalId",
+          "writePolicy",
+          "expiresAt"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "entryId"
+            ],
+            "not": {
+              "required": [
+                "targetUrl"
+              ]
+            }
+          },
+          {
+            "required": [
+              "targetUrl"
+            ],
+            "not": {
+              "required": [
+                "entryId"
+              ]
+            }
+          }
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "writePolicy": {
+                  "const": "OVERWRITE"
+                }
+              },
+              "required": [
+                "writePolicy"
+              ]
+            },
+            "then": {
+              "required": [
+                "overwriteReason"
+              ]
+            }
+          }
+        ]
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "merchantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "storeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "terminalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "entryId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "batchId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "targetUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^\\s]+$",
+            "maxLength": 2048
+          },
+          "targetDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "writePolicy": {
+            "$ref": "#/components/schemas/WritePolicy"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TaskStatus"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cancelRequested": {
+            "type": "boolean"
+          },
+          "writeAuthorized": {
+            "type": "boolean"
+          },
+          "slotHeld": {
+            "type": "boolean"
+          },
+          "currentAttemptId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "merchantId",
+          "storeId",
+          "terminalId",
+          "entryId",
+          "batchId",
+          "sequence",
+          "targetUrl",
+          "targetDigest",
+          "writePolicy",
+          "status",
+          "version",
+          "cancelRequested",
+          "writeAuthorized",
+          "slotHeld",
+          "currentAttemptId",
+          "expiresAt",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "Batch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "merchantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "storeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "terminalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "PAUSED",
+              "COMPLETED",
+              "CANCELLED"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "succeeded": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cancelled": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pending": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "merchantId",
+          "storeId",
+          "terminalId",
+          "status",
+          "total",
+          "succeeded",
+          "failed",
+          "unknown",
+          "cancelled",
+          "pending",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "ImportMetadata": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "merchantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "storeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "terminalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "writePolicy": {
+            "$ref": "#/components/schemas/WritePolicy"
+          },
+          "overwriteReason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "requestId",
+          "merchantId",
+          "storeId",
+          "terminalId",
+          "writePolicy",
+          "expiresAt"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "writePolicy": {
+                  "const": "OVERWRITE"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "overwriteReason"
+              ]
+            }
+          }
+        ]
+      },
+      "ImportPreview": {
+        "type": "object",
+        "properties": {
+          "validationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "previewHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "totalRows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "validRows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rows": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "sequence": { "type": "integer", "minimum": 0 },
+                "targetUrl": { "type": "string", "maxLength": 2048 }
+              },
+              "required": ["sequence", "targetUrl"],
+              "additionalProperties": false
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "row",
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "row",
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "validationId",
+          "previewHash",
+          "expiresAt",
+          "totalRows",
+          "validRows",
+          "errors",
+          "warnings"
+        ],
+        "additionalProperties": false
+      },
+      "BatchConfirm": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "validationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "previewHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "requestId",
+          "validationId",
+          "previewHash"
+        ],
+        "additionalProperties": false
+      },
+      "TagObservation": {
+        "type": "object",
+        "properties": {
+          "sampleLabel": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "techList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 16
+          },
+          "uid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ndefType": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxSizeBytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "writable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "readOutcome": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "FAILED",
+              "NOT_NDEF"
+            ]
+          },
+          "existingContent": {
+            "type": "string",
+            "enum": [
+              "EMPTY",
+              "NONEMPTY",
+              "UNKNOWN"
+            ]
+          },
+          "recordCount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "sampleLabel",
+          "techList",
+          "uid",
+          "ndefType",
+          "maxSizeBytes",
+          "writable",
+          "readOutcome",
+          "existingContent",
+          "recordCount"
+        ],
+        "additionalProperties": false
+      },
+      "DetectionReport": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": ["DETECTION", "RECOVERY"]
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "observation": {
+            "$ref": "#/components/schemas/TagObservation"
+          },
+          "readbackUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://[^\\s]+$",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "liveRead": {
+            "type": "boolean"
+          },
+          "recordsTotal": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uriRecordCount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "observedAt",
+          "observation",
+          "readbackUrl",
+          "liveRead",
+          "recordsTotal",
+          "uriRecordCount"
+        ],
+        "additionalProperties": false
+      },
+      "Detection": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "terminalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "observation": {
+            "$ref": "#/components/schemas/TagObservation"
+          },
+          "readbackUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://[^\\s]+$",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "liveRead": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "terminalId",
+          "observedAt",
+          "observation",
+          "readbackUrl",
+          "liveRead"
+        ],
+        "additionalProperties": false
+      },
+      "Claim": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "foreground": {
+            "const": true
+          },
+          "nfcEnabled": {
+            "const": true
+          },
+          "phase": {
+            "const": "IDLE"
+          }
+        },
+        "required": [
+          "requestId",
+          "foreground",
+          "nfcEnabled",
+          "phase"
+        ],
+        "additionalProperties": false
+      },
+      "Assignment": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "$ref": "#/components/schemas/Task"
+          },
+          "attemptId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "fencingToken": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "leaseExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "task",
+          "attemptId",
+          "fencingToken",
+          "leaseExpiresAt"
+        ],
+        "additionalProperties": false
+      },
+      "ClaimResult": {
+        "type": "object",
+        "properties": {
+          "assignment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Assignment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfterMs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "assignment",
+          "serverTime",
+          "retryAfterMs"
+        ],
+        "additionalProperties": false
+      },
+      "AuthorizeWrite": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "taskVersion": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fencingToken": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "observation": {
+            "$ref": "#/components/schemas/TagObservation"
+          },
+          "messageSizeBytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "precheckEventId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "requestId",
+          "taskVersion",
+          "fencingToken",
+          "observation",
+          "messageSizeBytes",
+          "precheckEventId"
+        ],
+        "additionalProperties": false
+      },
+      "WritePermit": {
+        "type": "object",
+        "properties": {
+          "permitId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "startBefore": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "targetDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "taskVersion": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fencingToken": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "permitId",
+          "startBefore",
+          "serverTime",
+          "targetDigest",
+          "taskVersion",
+          "fencingToken"
+        ],
+        "additionalProperties": false
+      },
+      "Verification": {
+        "type": "object",
+        "properties": {
+          "permitId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "readbackUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^\\s]+$",
+            "maxLength": 2048
+          },
+          "recordsTotal": {
+            "const": 1
+          },
+          "uriRecordCount": {
+            "const": 1
+          },
+          "liveRead": {
+            "const": true
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "permitId",
+          "readbackUrl",
+          "recordsTotal",
+          "uriRecordCount",
+          "liveRead",
+          "observedAt"
+        ],
+        "additionalProperties": false
+      },
+      "TaskEvent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "received"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "waiting_tag"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "tag_detected"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "observation": {
+                    "$ref": "#/components/schemas/TagObservation"
+                  }
+                },
+                "required": [
+                  "observation"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "precheck_passed"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "observation": {
+                    "$ref": "#/components/schemas/TagObservation"
+                  },
+                  "messageSizeBytes": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "observation",
+                  "messageSizeBytes"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "writing"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "permitId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  }
+                },
+                "required": [
+                  "permitId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "verifying"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "permitId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  }
+                },
+                "required": [
+                  "permitId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "verified"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/Verification"
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "failed"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "writeMayHaveOccurred": {
+                    "type": "boolean"
+                  },
+                  "readbackUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https://[^\\s]+$",
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "writeMayHaveOccurred"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "uncertain"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "message": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "code",
+                  "message"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "tag_removed"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "removalConfirmed": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "removalConfirmed"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocolVersion": {
+                "const": "1.0"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "terminalId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fencingToken": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventType": {
+                "const": "write_aborted_before_start"
+              },
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "permitId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "intentPersisted": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "permitId",
+                  "intentPersisted"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocolVersion",
+              "eventId",
+              "terminalId",
+              "taskId",
+              "attemptId",
+              "sequence",
+              "occurredAt",
+              "fencingToken",
+              "eventType",
+              "payload"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "EventBatch": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaskEvent"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "additionalProperties": false
+      },
+      "EventAck": {
+        "type": "object",
+        "properties": {
+          "acceptedEventIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "lastAcceptedSequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "task": {
+            "$ref": "#/components/schemas/Task"
+          },
+          "releaseRequired": {
+            "type": "boolean"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "acceptedEventIds",
+          "lastAcceptedSequence",
+          "task",
+          "releaseRequired",
+          "serverTime"
+        ],
+        "additionalProperties": false
+      },
+      "Heartbeat": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/TerminalPhase"
+          },
+          "nfcEnabled": {
+            "type": "boolean"
+          },
+          "foreground": {
+            "type": "boolean"
+          },
+          "sessionEnabled": {
+            "type": "boolean"
+          },
+          "activeAttemptId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lastAcceptedSequence": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "requestId",
+          "phase",
+          "nfcEnabled",
+          "foreground",
+          "sessionEnabled",
+          "activeAttemptId",
+          "lastAcceptedSequence"
+        ],
+        "additionalProperties": false
+      },
+      "Sync": {
+        "type": "object",
+        "properties": {
+          "terminal": {
+            "$ref": "#/components/schemas/Terminal"
+          },
+          "assignment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Assignment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lastAcceptedSequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "releaseRequired": {
+            "type": "boolean"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "terminal",
+          "assignment",
+          "lastAcceptedSequence",
+          "releaseRequired",
+          "serverTime"
+        ],
+        "additionalProperties": false
+      },
+      "Resolution": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "reconcile_matched",
+              "reconcile_mismatched",
+              "quarantine"
+            ]
+          },
+          "detectionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "terminalStopped": {
+            "const": true
+          },
+          "tagRemoved": {
+            "const": true
+          }
+        },
+        "required": [
+          "requestId",
+          "expectedVersion",
+          "action",
+          "reason",
+          "terminalStopped",
+          "tagRemoved"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "reconcile_matched",
+                    "reconcile_mismatched"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "detectionId"
+              ]
+            }
+          }
+        ]
+      },
+      "AppRelease": {
+        "type": "object",
+        "properties": {
+          "applicationId": {
+            "type": "string"
+          },
+          "versionName": {
+            "type": "string"
+          },
+          "versionCode": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "downloadUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^\\s]+$",
+            "maxLength": 2048
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "certificateSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "minimumProtocol": {
+            "type": "string"
+          },
+          "releaseNotes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicationId",
+          "versionName",
+          "versionCode",
+          "downloadUrl",
+          "sha256",
+          "certificateSha256",
+          "minimumProtocol",
+          "releaseNotes"
+        ],
+        "additionalProperties": false
+      },
+      "VersionResult": {
+        "type": "object",
+        "properties": {
+          "release": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AppRelease"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "release"
+        ],
+        "additionalProperties": false
+      },
+      "WsNotice": {
+        "type": "object",
+        "properties": {
+          "protocolVersion": {
+            "const": "1.0"
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "task.available",
+              "task.changed",
+              "terminal.revoked",
+              "sync.required"
+            ]
+          },
+          "terminalId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "protocolVersion",
+          "eventId",
+          "eventType",
+          "terminalId",
+          "serverTime"
+        ],
+        "additionalProperties": false
+      },
+      "TerminalPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Terminal"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "TaskPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "BatchPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Batch"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "TaskEvidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task",
+          "attempts"
+        ],
+        "properties": {
+          "task": {
+            "$ref": "#/components/schemas/Task"
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attemptId",
+                "fencingToken",
+                "events"
+              ],
+              "properties": {
+                "attemptId": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "fencingToken": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TaskEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-websocket": {
+    "url": "wss://nfc.example.invalid/ws/nfc/terminal",
+    "authentication": "Authorization: Bearer terminal-token",
+    "messages": {
+      "$ref": "#/components/schemas/WsNotice"
+    },
+    "durableResultTransport": "REST only"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "auto-praise",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  },
+  "scripts": {
+    "setup": "node scripts/project.mjs setup",
+    "check": "node scripts/project.mjs check",
+    "build": "node scripts/project.mjs build",
+    "test": "node scripts/project.mjs test",
+    "test:engineering": "node --test --test-timeout=15000 test/engineering/*.test.mjs",
+    "start": "node scripts/start-server.mjs",
+    "preview:admin": "node scripts/preview-admin.mjs",
+    "db:backup": "node scripts/backup-database.mjs",
+    "db:migrate": "npm --prefix apps/server run db:migrate",
+    "db:status": "npm --prefix apps/server run db:status",
+    "seed:admin": "node scripts/seed-admin.mjs",
+    "test:business": "node test/integration/db-auth-acceptance.mjs",
+    "test:ui": "node test/ui/run-ui-qr.mjs",
+    "test:generation": "node test/integration/generation-acceptance.mjs",
+    "test:ai:live": "node test/integration/agnes-live.mjs",
+    "package:release": "node scripts/package-release.mjs",
+    "test:nfc": "node test/integration/nfc-acceptance.mjs"
+  }
+}

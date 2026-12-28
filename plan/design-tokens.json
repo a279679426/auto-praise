@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-05T03:22:11.0189480Z",
+  "title": "便捷评价后台界面基线",
+  "extensions": {
+    "focus": {
+      "inputOffset": "2px",
+      "outline": "2px solid var(--primary)",
+      "offset": "3px"
+    },
+    "colorMeta": {
+      "surface": {
+        "displayName": "白色表面",
+        "role": "neutral"
+      },
+      "primary": {
+        "displayName": "操作蓝",
+        "role": "primary"
+      },
+      "background": {
+        "displayName": "页面背景灰",
+        "role": "neutral"
+      }
+    },
+    "motion": [
+      {
+        "name": "减少动态效果",
+        "purpose": "prefers-reduced-motion: reduce 时缩短动画和过渡，滚动为 auto",
+        "value": "0.01ms"
+      }
+    ],
+    "overlay": {
+      "background": "rgba(17, 24, 39, 0.35)"
+    },
+    "typographyMeta": {
+      "body": {
+        "purpose": "中文业务内容",
+        "displayName": "正文"
+      },
+      "headline": {
+        "purpose": "登录主标题",
+        "displayName": "页面标题"
+      },
+      "title": {
+        "purpose": "对话框标题",
+        "displayName": "弹层标题"
+      }
+    },
+    "layout": {
+      "loginMaxWidth": "420px",
+      "navigationWrap": "wrap",
+      "compactRows": "auto 1fr",
+      "qrDialogWidth": "440px",
+      "desktopColumns": "216px minmax(0, 1fr)",
+      "qrImageMaxWidth": "240px",
+      "dialogViewportInset": "32px",
+      "compactColumns": "minmax(0, 1fr)"
+    },
+    "breakpoints": [
+      {
+        "name": "导航转单列",
+        "value": "900px"
+      },
+      {
+        "name": "表格转行卡片",
+        "value": "760px"
+      },
+      {
+        "name": "窄屏边距",
+        "value": "480px"
+      }
+    ],
+    "shadows": []
+  },
+  "components": [
+    {
+      "refersTo": "button-primary",
+      "name": "主要按钮",
+      "kind": "button",
+      "html": "<button class=\"ds-primary\">登录</button>",
+      "css": ".ds-primary{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:550;line-height:22px;border:1px solid transparent;cursor:pointer; background:var(--primary,#2563eb);color:var(--surface,#fff)}.ds-primary:hover:not(:disabled){background:var(--primary-dark,#1d4ed8)}.ds-primary:focus-visible{outline:2px solid var(--primary,#2563eb);outline-offset:3px;}.ds-primary:disabled{background:#e7edf5;color:#526174;border-color:#b7c2d1;cursor:not-allowed}",
+      "description": "提交和下载等主要操作"
+    },
+    {
+      "refersTo": "button-secondary",
+      "name": "次要按钮",
+      "kind": "button",
+      "html": "<button class=\"ds-secondary\">复制链接</button>",
+      "css": ".ds-secondary{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:550;line-height:22px;border:1px solid transparent;cursor:pointer; background:var(--surface,#fff);color:var(--text,#111827);border-color:var(--input-border,#7a8798)}.ds-secondary:hover:not(:disabled){background:var(--soft,#f7f9fc)}.ds-secondary:focus-visible{outline:2px solid var(--primary,#2563eb);outline-offset:3px;}.ds-secondary:disabled{background:#e7edf5;color:#526174;border-color:#b7c2d1;cursor:not-allowed}",
+      "description": "退出、重试和复制等辅助操作"
+    },
+    {
+      "refersTo": "button-text",
+      "name": "文字按钮",
+      "kind": "button",
+      "html": "<button class=\"ds-text\">预览</button>",
+      "css": ".ds-text{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6; min-height:44px;padding:10px 12px;border:0;border-radius:6px;background:transparent;color:var(--primary,#2563eb);font-weight:550;line-height:24px;cursor:pointer}.ds-text:hover:not(:disabled){background:var(--primary-soft,#eff6ff)}.ds-text:focus-visible{outline:2px solid var(--primary,#2563eb);outline-offset:3px;}.ds-text:disabled{color:#68778b;cursor:not-allowed}",
+      "description": "列表行内操作"
+    },
+    {
+      "refersTo": "input",
+      "name": "文本字段",
+      "kind": "input",
+      "html": "<label class=\"ds-label\" for=\"ds-account\">账号</label><input class=\"ds-input\" id=\"ds-account\" autocomplete=\"username\">",
+      "css": ".ds-label{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6; display:block;font-weight:550;margin-bottom:8px}.ds-input{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6; width:100%;min-height:46px;border:1px solid var(--input-border,#7a8798);border-radius:8px;padding:10px 12px;background:var(--surface,#fff);color:var(--text,#111827);line-height:24px;caret-color:var(--primary,#2563eb)}.ds-input:focus{outline:2px solid var(--primary,#2563eb);outline-offset:2px}.ds-input::placeholder{color:var(--secondary,#526174)}",
+      "description": "带可见中文标签的输入"
+    },
+    {
+      "refersTo": "navigation-active",
+      "name": "业务导航",
+      "kind": "nav",
+      "html": "<nav class=\"ds-nav\" aria-label=\"主导航\"><a class=\"ds-current\" href=\"#codes\" aria-current=\"page\">二维码入口</a><a href=\"#stores\">门店管理</a></nav>",
+      "css": ".ds-nav{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6; display:flex;flex-direction:column;gap:8px}.ds-nav a{color:var(--secondary,#526174);font-weight:550;padding:13px 16px;border-radius:8px;text-decoration:none;min-height:46px}.ds-nav a:hover{background:var(--soft,#f7f9fc)}.ds-nav a.ds-current{color:var(--primary,#2563eb);background:var(--primary-soft,#eff6ff)}.ds-nav a:focus-visible{outline:2px solid var(--primary,#2563eb);outline-offset:3px;}@media(max-width:900px){.ds-nav{flex-direction:row;flex-wrap:wrap}.ds-nav a{padding:10px 14px}}",
+      "description": "当前位置使用浅蓝底与蓝色文字"
+    },
+    {
+      "refersTo": "badge-active",
+      "name": "启用状态徽标",
+      "kind": "chip",
+      "html": "<span class=\"ds-badge\">已启用</span>",
+      "css": ".ds-badge{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6; display:inline-block;white-space:nowrap;font-size:12px;font-weight:550;padding:3px 9px;border-radius:5px;background:#eaf5ef;color:#176344}",
+      "description": "只读中文状态，非交互筛选器"
+    },
+    {
+      "refersTo": "record-container",
+      "name": "移动记录卡片",
+      "kind": "card",
+      "html": "<article class=\"ds-record\"><strong class=\"ds-name\">门店名称</strong><span class=\"ds-context\">所属商家</span><span class=\"ds-status\">已启用</span><button class=\"ds-record-action\">预览</button></article>",
+      "css": ".ds-record{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6; display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;background:var(--surface,#fff);border:1px solid var(--border,#d5dce7);border-radius:10px;padding:16px;color:var(--text,#111827)}.ds-name{font-weight:550;grid-column:1/-1;overflow-wrap:anywhere}.ds-context{grid-column:1/-1;color:var(--secondary,#526174);overflow-wrap:anywhere}.ds-status{align-self:center}.ds-record-action{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.6; min-height:44px;padding:10px 12px;border:0;border-radius:6px;background:transparent;color:var(--primary,#2563eb);font-weight:550;cursor:pointer}.ds-record-action:hover{background:var(--primary-soft,#eff6ff)}.ds-record-action:focus-visible{outline:2px solid var(--primary,#2563eb);outline-offset:3px;}",
+      "description": "窄屏记录行的边界与信息排列；圆角使用移动记录值"
+    }
+  ],
+  "narrative": {
+    "donts": [
+      "Don't 添加假插画、装饰图表、空卡片或无业务依据的营销区。",
+      "Don't 通过全局隐藏溢出来掩盖布局缺陷。",
+      "Don't 把尚未完成的产品能力或单次验收结论写成视觉令牌。"
+    ],
+    "northStar": "清晰的商家工作台",
+    "dos": [
+      "Do 沿用既有操作蓝、中性表面和系统中文字体。",
+      "Do 保留可见焦点、明确状态文字、错误恢复和提交中反馈。",
+      "Do 让桌面列表占据工作区，并按已实现断点切换导航与行卡片。",
+      "Do 使用真实二维码、现有图标库和精确几何品牌标识。"
+    ],
+    "keyCharacteristics": [
+      "单一蓝色操作强调，状态文字同时表达结果。",
+      "桌面工作区利用剩余宽度，小屏按任务改变布局。",
+      "清晰焦点、可恢复的错误反馈、真实二维码内容。"
+    ],
+    "overview": "沿用已确认的操作型 Web 界面与 UIUX-Demo-Design 基线，以凭据表单、业务导航、真实数据列表和必要弹层组织工作。蓝色强调操作与当前位置，浅色背景、白色表面和清晰边界区分区域。系统中文字体服务于操作界面的可读性，不定义展示型字体角色。\n\n本次为经授权的合并回写，依据已实现样式和组件提取，修正旧文档中未与实现一致的细节。公开入口承接相同基础色与字体；页面策略、产品能力和开发进度分别以 PRODUCT.md、实施方案及验收记录为准。",
+    "rules": [
+      {
+        "body": "主蓝标记操作或当前位置；错误、启用、停用仍以中文文字明确说明，不能只靠颜色传达。",
+        "section": "colors",
+        "name": "The 操作与状态分工 Rule"
+      },
+      {
+        "body": "小屏导航按内容高度占位，剩余空间交给工作区；数据列表不能被全局最大宽度压成窄列。",
+        "section": "layout",
+        "name": "The 内容占位 Rule"
+      }
+    ]
+  }
+}

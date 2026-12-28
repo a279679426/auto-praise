@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+logfile.log
+
+# Test
+coverage/
+.nyc_output/
+
+# OS
+*.tmp
+*.temp
+
+# Docker archives
+*.tar
+*.tar.gz
+
+# Misc
+*.pid
+release-version.json
+
+# Local backups, delivery packages and generated verification results
+backup/
+exe/
+laji/
+test/reports/
+__pycache__/
+*.pyc
+
+# Android local tools, caches, credentials and build outputs
+.tooling/
+.gradle/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.aab

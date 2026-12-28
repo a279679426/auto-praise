@@ -1,0 +1,418 @@
+{
+  "contractVersion": "1.0.0-draft.1",
+  "notice": "全部数据为合成协议样例，137字节不是实物读卡结果；不证明服务实现或NFC兼容。",
+  "schemaCases": [
+    {
+      "name": "entry-based-task",
+      "schema": "TaskInput",
+      "valid": true,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "merchantId": "m_test",
+        "storeId": "s_test",
+        "terminalId": "term_test",
+        "entryId": "entry_test",
+        "writePolicy": "EMPTY_ONLY",
+        "expiresAt": "2026-11-17T06:00:00Z"
+      }
+    },
+    {
+      "name": "url-task",
+      "schema": "TaskInput",
+      "valid": true,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "merchantId": "m_test",
+        "storeId": "s_test",
+        "terminalId": "term_test",
+        "writePolicy": "EMPTY_ONLY",
+        "expiresAt": "2026-11-17T06:00:00Z",
+        "targetUrl": "https://nfc.example.invalid/t/test"
+      }
+    },
+    {
+      "name": "empty-task-target",
+      "schema": "TaskInput",
+      "valid": false,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "merchantId": "m_test",
+        "storeId": "s_test",
+        "terminalId": "term_test",
+        "writePolicy": "EMPTY_ONLY",
+        "expiresAt": "2026-11-17T06:00:00Z"
+      }
+    },
+    {
+      "name": "two-task-targets",
+      "schema": "TaskInput",
+      "valid": false,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "merchantId": "m_test",
+        "storeId": "s_test",
+        "terminalId": "term_test",
+        "entryId": "entry_test",
+        "writePolicy": "EMPTY_ONLY",
+        "expiresAt": "2026-11-17T06:00:00Z",
+        "targetUrl": "https://nfc.example.invalid/t/test"
+      }
+    },
+    {
+      "name": "readonly-is-not-write-policy",
+      "schema": "TaskInput",
+      "valid": false,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "merchantId": "m_test",
+        "storeId": "s_test",
+        "terminalId": "term_test",
+        "entryId": "entry_test",
+        "writePolicy": "READ_ONLY",
+        "expiresAt": "2026-11-17T06:00:00Z"
+      }
+    },
+    {
+      "name": "overwrite-reason-required",
+      "schema": "TaskInput",
+      "valid": false,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "merchantId": "m_test",
+        "storeId": "s_test",
+        "terminalId": "term_test",
+        "entryId": "entry_test",
+        "writePolicy": "OVERWRITE",
+        "expiresAt": "2026-11-17T06:00:00Z"
+      }
+    },
+    {
+      "name": "authorized-overwrite-shape",
+      "schema": "TaskInput",
+      "valid": true,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "merchantId": "m_test",
+        "storeId": "s_test",
+        "terminalId": "term_test",
+        "entryId": "entry_test",
+        "writePolicy": "OVERWRITE",
+        "expiresAt": "2026-11-17T06:00:00Z",
+        "overwriteReason": "测试样品已获覆盖授权"
+      }
+    },
+    {
+      "name": "foreign-field-rejected",
+      "schema": "TaskInput",
+      "valid": false,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "merchantId": "m_test",
+        "storeId": "s_test",
+        "terminalId": "term_test",
+        "entryId": "entry_test",
+        "writePolicy": "EMPTY_ONLY",
+        "expiresAt": "2026-11-17T06:00:00Z",
+        "admin": true
+      }
+    },
+    {
+      "name": "live-verified-event",
+      "schema": "TaskEvent",
+      "valid": true,
+      "value": {
+        "protocolVersion": "1.0",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "terminalId": "term_test",
+        "taskId": "task_test",
+        "attemptId": "attempt_test",
+        "sequence": 1,
+        "occurredAt": "2026-11-17T06:00:00Z",
+        "fencingToken": 1,
+        "eventType": "verified",
+        "payload": {
+          "permitId": "permit_test",
+          "readbackUrl": "https://nfc.example.invalid/t/test",
+          "recordsTotal": 1,
+          "uriRecordCount": 1,
+          "liveRead": true,
+          "observedAt": "2026-11-17T06:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "cached-read-not-verification",
+      "schema": "TaskEvent",
+      "valid": false,
+      "value": {
+        "protocolVersion": "1.0",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "terminalId": "term_test",
+        "taskId": "task_test",
+        "attemptId": "attempt_test",
+        "sequence": 1,
+        "occurredAt": "2026-11-17T06:00:00Z",
+        "fencingToken": 1,
+        "eventType": "verified",
+        "payload": {
+          "permitId": "permit_test",
+          "readbackUrl": "https://nfc.example.invalid/t/test",
+          "recordsTotal": 1,
+          "uriRecordCount": 1,
+          "liveRead": false,
+          "observedAt": "2026-11-17T06:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "multi-record-not-verification",
+      "schema": "TaskEvent",
+      "valid": false,
+      "value": {
+        "protocolVersion": "1.0",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "terminalId": "term_test",
+        "taskId": "task_test",
+        "attemptId": "attempt_test",
+        "sequence": 1,
+        "occurredAt": "2026-11-17T06:00:00Z",
+        "fencingToken": 1,
+        "eventType": "verified",
+        "payload": {
+          "permitId": "permit_test",
+          "readbackUrl": "https://nfc.example.invalid/t/test",
+          "recordsTotal": 2,
+          "uriRecordCount": 1,
+          "liveRead": true,
+          "observedAt": "2026-11-17T06:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "no-payload-not-verification",
+      "schema": "TaskEvent",
+      "valid": false,
+      "value": {
+        "protocolVersion": "1.0",
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "terminalId": "term_test",
+        "taskId": "task_test",
+        "attemptId": "attempt_test",
+        "sequence": 1,
+        "occurredAt": "2026-11-17T06:00:00Z",
+        "fencingToken": 1,
+        "eventType": "verified",
+        "payload": {}
+      }
+    },
+    {
+      "name": "detection-failure-is-explicit",
+      "schema": "DetectionReport",
+      "valid": true,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "observedAt": "2026-11-17T06:00:00Z",
+        "observation": {
+          "sampleLabel": "T001",
+          "techList": [
+            "android.nfc.tech.NfcA",
+            "android.nfc.tech.Ndef"
+          ],
+          "uid": null,
+          "ndefType": "org.nfcforum.ndef.type2",
+          "maxSizeBytes": 137,
+          "writable": true,
+          "readOutcome": "FAILED",
+          "existingContent": "UNKNOWN",
+          "recordCount": null
+        },
+        "readbackUrl": null,
+        "liveRead": false,
+        "recordsTotal": null,
+        "uriRecordCount": null
+      }
+    },
+    {
+      "name": "no-task-available",
+      "schema": "ClaimResult",
+      "valid": true,
+      "value": {
+        "assignment": null,
+        "serverTime": "2026-11-17T06:00:00Z",
+        "retryAfterMs": 1500
+      }
+    },
+    {
+      "name": "no-apk-yet",
+      "schema": "VersionResult",
+      "valid": true,
+      "value": {
+        "release": null
+      }
+    },
+    {
+      "name": "pair-token-length",
+      "schema": "PairComplete",
+      "valid": false,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "sessionId": "p_test",
+        "sessionSecret": "short",
+        "terminalToken": "short"
+      }
+    },
+    {
+      "name": "no-reader-no-claim",
+      "schema": "Claim",
+      "valid": false,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "foreground": false,
+        "nfcEnabled": true,
+        "phase": "IDLE"
+      }
+    },
+    {
+      "name": "error-compatibility",
+      "schema": "Error",
+      "valid": true,
+      "value": {
+        "code": "STATE_CONFLICT",
+        "message": "状态已变化，请同步后重试",
+        "data": null,
+        "trace_id": "trace_test"
+      }
+    },
+    {
+      "name": "reconcile-needs-detection",
+      "schema": "Resolution",
+      "valid": false,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "expectedVersion": 1,
+        "action": "reconcile_matched",
+        "reason": "现场确认",
+        "terminalStopped": true,
+        "tagRemoved": true
+      }
+    },
+    {
+      "name": "quarantine-with-reason",
+      "schema": "Resolution",
+      "valid": true,
+      "value": {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "expectedVersion": 1,
+        "action": "quarantine",
+        "reason": "样品已隔离，终端已停止旧会话",
+        "terminalStopped": true,
+        "tagRemoved": true
+      }
+    }
+  ],
+  "behaviorCases": [
+    {
+      "name": "ordered-success",
+      "from": "QUEUED",
+      "events": [
+        "claim",
+        "received",
+        "waiting_tag",
+        "tag_detected",
+        "precheck_passed",
+        "authorize",
+        "writing",
+        "verifying",
+        "verified"
+      ],
+      "valid": true,
+      "final": "SUCCEEDED"
+    },
+    {
+      "name": "write-without-precheck",
+      "from": "QUEUED",
+      "events": [
+        "claim",
+        "received",
+        "waiting_tag",
+        "writing"
+      ],
+      "valid": false
+    },
+    {
+      "name": "write-without-permit",
+      "from": "PRECHECK",
+      "events": [
+        "precheck_passed",
+        "writing"
+      ],
+      "valid": false
+    },
+    {
+      "name": "permit-timeout-is-unknown",
+      "from": "PRECHECK",
+      "events": [
+        "precheck_passed",
+        "authorize",
+        "lease_expired"
+      ],
+      "valid": true,
+      "final": "UNKNOWN_RESULT"
+    },
+    {
+      "name": "unknown-not-reassigned",
+      "from": "UNKNOWN_RESULT",
+      "events": [
+        "claim"
+      ],
+      "valid": false
+    },
+    {
+      "name": "success-not-cancelled",
+      "from": "SUCCEEDED",
+      "events": [
+        "cancel"
+      ],
+      "valid": false
+    },
+    {
+      "name": "safe-queued-cancel",
+      "from": "QUEUED",
+      "events": [
+        "cancel"
+      ],
+      "valid": true,
+      "final": "CANCELLED"
+    },
+    {
+      "name": "authorized-cancel-only-request",
+      "from": "PRECHECK",
+      "events": [
+        "precheck_passed",
+        "authorize",
+        "cancel",
+        "uncertain"
+      ],
+      "valid": true,
+      "final": "UNKNOWN_RESULT"
+    },
+    {
+      "name": "read-failure-before-write",
+      "from": "PRECHECK",
+      "events": [
+        "failed"
+      ],
+      "valid": true,
+      "final": "FAILED"
+    },
+    {
+      "name": "write-read-failure-unknown",
+      "from": "WRITING",
+      "events": [
+        "uncertain"
+      ],
+      "valid": true,
+      "final": "UNKNOWN_RESULT"
+    }
+  ]
+}
