@@ -1,6 +1,8 @@
 # 碰一碰 · NFC 与二维码门店系统
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [项目详情](https://a279679426.github.io/auto-praise.html)
+
+## 多家门店怎么检查 NFC 标签和二维码有没有指错店？
 
 为每家门店分配可追踪的二维码或 NFC 入口。管理员管理商家和门店，现场人员可以核对标签指向以及入口是否启用。
 

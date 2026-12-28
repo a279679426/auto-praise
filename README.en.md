@@ -1,6 +1,8 @@
 # NFC and QR Storefront Toolkit
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/auto-praise.html)
+
+## How do I verify that each NFC tag and QR code points to the right store?
 
 Give each location a QR or NFC entry point. Administrators manage merchants and stores while staff verify tag destinations and activation status.
 
