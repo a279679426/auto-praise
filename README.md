@@ -16,6 +16,7 @@ flowchart LR
 使用 Node.js 24.12+ 和 npm。先构建后台的静态预览，查看页面与导航。
 
 ```sh
+npm run test:engineering
 npm run setup
 npm run check
 npm run build
@@ -25,6 +26,8 @@ npm run preview:admin
 按终端地址打开后台。先区分商家、门店和二维码三层，再检查 `apps/nfc-writer-android` 中的写卡端。
 
 ## 使用说明
+
+5 项静态预览测试通过，管理后台构建成功。构建提示缺少 dianping.jpg，尚未联调真实门店、扫码和 NFC 标签。
 
 真实登录与扫码业务依赖 NestJS、PostgreSQL 和本地 `.env`。手机验收还需要可访问的 `APP_BASE_URL`。测试请使用独立数据库和测试标签。
 
